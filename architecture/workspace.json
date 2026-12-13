@@ -1,0 +1,1491 @@
+{
+  "configuration" : { },
+  "description" : "C4 architecture model derived from SRS Language Exchange Platform v1.0",
+  "documentation" : { },
+  "id" : 1,
+  "lastModifiedDate" : "2026-12-11T21:33:14Z",
+  "model" : {
+    "people" : [ {
+      "description" : "Guest (register/login) or verified user (13+ Teen/Adult) who creates or joins live sessions, moderates their own sessions, blocks/reports peers, and views practice analytics.",
+      "id" : "1",
+      "name" : "Language Learner",
+      "properties" : {
+        "structurizr.dsl.identifier" : "learner"
+      },
+      "relationships" : [ {
+        "description" : "Registers, verifies, searches/joins sessions, streams, moderates own sessions, blocks, and reports peers using",
+        "destinationId" : "8",
+        "id" : "26",
+        "sourceId" : "1",
+        "tags" : "Relationship",
+        "technology" : "Flutter UI"
+      }, {
+        "description" : "Registers, verifies, searches/joins sessions, streams, moderates own sessions, blocks, and reports peers using",
+        "destinationId" : "7",
+        "id" : "27",
+        "linkedRelationshipId" : "26",
+        "sourceId" : "1",
+        "technology" : "Flutter UI"
+      }, {
+        "description" : "Registers, verifies, searches/joins sessions, streams, moderates own sessions, blocks, and reports peers using",
+        "destinationId" : "9",
+        "id" : "28",
+        "sourceId" : "1",
+        "tags" : "Relationship",
+        "technology" : "HTTPS / Browser"
+      }, {
+        "description" : "Submits government ID and selfie directly (ID images never touch platform; FR-VER-07)",
+        "destinationId" : "3",
+        "id" : "29",
+        "sourceId" : "1",
+        "tags" : "Relationship",
+        "technology" : "HTTPS / Persona Flow"
+      } ],
+      "tags" : "Element,Person"
+    }, {
+      "description" : "Platform moderator who reviews reports and suspensions, confirms or reverses bans, assigns user plans, and reviews audit logs.",
+      "id" : "2",
+      "name" : "Admin",
+      "properties" : {
+        "structurizr.dsl.identifier" : "admin"
+      },
+      "relationships" : [ {
+        "description" : "Reviews reports, confirms/reverses suspensions, assigns plans, and inspects audit logs using",
+        "destinationId" : "10",
+        "id" : "30",
+        "sourceId" : "2",
+        "tags" : "Relationship",
+        "technology" : "HTTPS / Browser"
+      }, {
+        "description" : "Reviews reports, confirms/reverses suspensions, assigns plans, and inspects audit logs using",
+        "destinationId" : "7",
+        "id" : "31",
+        "linkedRelationshipId" : "30",
+        "sourceId" : "2",
+        "technology" : "HTTPS / Browser"
+      } ],
+      "tags" : "Element,Person,Admin"
+    } ],
+    "softwareSystems" : [ {
+      "description" : "External ID verification provider. Captures ID/selfie directly from learners and delivers verified DOB, gender, country, and unique identity_hash via signed webhooks.",
+      "documentation" : { },
+      "id" : "3",
+      "name" : "Persona",
+      "properties" : {
+        "structurizr.dsl.identifier" : "persona"
+      },
+      "relationships" : [ {
+        "description" : "Sends HMAC-signed verification result webhooks (<=5m timestamp, retried up to 72h; FR-VER-02/03/08)",
+        "destinationId" : "13",
+        "id" : "42",
+        "sourceId" : "3",
+        "tags" : "Relationship",
+        "technology" : "HTTPS Webhook"
+      }, {
+        "description" : "Sends HMAC-signed verification result webhooks (<=5m timestamp, retried up to 72h; FR-VER-02/03/08)",
+        "destinationId" : "11",
+        "id" : "43",
+        "linkedRelationshipId" : "42",
+        "sourceId" : "3",
+        "technology" : "HTTPS Webhook"
+      }, {
+        "description" : "Sends HMAC-signed verification result webhooks (<=5m timestamp, retried up to 72h; FR-VER-02/03/08)",
+        "destinationId" : "7",
+        "id" : "44",
+        "linkedRelationshipId" : "42",
+        "sourceId" : "3",
+        "technology" : "HTTPS Webhook"
+      } ],
+      "tags" : "Element,Software System,External"
+    }, {
+      "description" : "External transactional email provider delivering 10-minute email verification OTPs and notification emails (warnings, suspensions, appeals, verification results).",
+      "documentation" : { },
+      "id" : "4",
+      "name" : "Brevo",
+      "properties" : {
+        "structurizr.dsl.identifier" : "brevo"
+      },
+      "relationships" : [ {
+        "description" : "Delivers 10m email verification OTPs and warning/suspension/appeal/verification emails to",
+        "destinationId" : "1",
+        "id" : "32",
+        "sourceId" : "4",
+        "tags" : "Relationship",
+        "technology" : "SMTP / Email"
+      } ],
+      "tags" : "Element,Software System,External"
+    }, {
+      "description" : "Managed WebRTC SFU & Data Channel service in production (run via Docker locally for dev/testing). Handles real-time audio, video, text chat, server-enforced mute/kick, in-session block alerts, and room/participant webhooks with zero media storage (BR-11).",
+      "documentation" : { },
+      "id" : "5",
+      "name" : "LiveKit Cloud",
+      "properties" : {
+        "structurizr.dsl.identifier" : "livekit"
+      },
+      "relationships" : [ {
+        "description" : "Delivers real-time media, text chat, block alerts, server-mute state, and kick/deadline disconnects to",
+        "destinationId" : "8",
+        "id" : "39",
+        "sourceId" : "5",
+        "tags" : "Relationship",
+        "technology" : "WebRTC / WSS"
+      }, {
+        "description" : "Delivers real-time media, text chat, block alerts, server-mute state, and kick/deadline disconnects to",
+        "destinationId" : "7",
+        "id" : "40",
+        "linkedRelationshipId" : "39",
+        "sourceId" : "5",
+        "technology" : "WebRTC / WSS"
+      }, {
+        "description" : "Delivers real-time media, text chat, block alerts, server-mute state, and kick/deadline disconnects to",
+        "destinationId" : "9",
+        "id" : "41",
+        "sourceId" : "5",
+        "tags" : "Relationship",
+        "technology" : "WebRTC / WSS"
+      }, {
+        "description" : "Sends signed room/participant webhooks (participant_joined, participant_left, room_finished; FR-SES-08)",
+        "destinationId" : "15",
+        "id" : "45",
+        "sourceId" : "5",
+        "tags" : "Relationship",
+        "technology" : "HTTPS Webhook"
+      }, {
+        "description" : "Sends signed room/participant webhooks (participant_joined, participant_left, room_finished; FR-SES-08)",
+        "destinationId" : "11",
+        "id" : "46",
+        "linkedRelationshipId" : "45",
+        "sourceId" : "5",
+        "technology" : "HTTPS Webhook"
+      } ],
+      "tags" : "Element,Software System,External,Realtime"
+    }, {
+      "description" : "Future replaceable external payment provider driving automated plan upgrades via webhooks (out of scope for v1; FR-PLN-04).",
+      "documentation" : { },
+      "id" : "6",
+      "name" : "Payment Gateway",
+      "properties" : {
+        "structurizr.dsl.identifier" : "paymentGateway"
+      },
+      "relationships" : [ {
+        "description" : "Sends future subscription lifecycle webhooks (FR-PLN-04)",
+        "destinationId" : "18",
+        "id" : "47",
+        "sourceId" : "6",
+        "tags" : "Relationship",
+        "technology" : "HTTPS Webhook"
+      }, {
+        "description" : "Sends future subscription lifecycle webhooks (FR-PLN-04)",
+        "destinationId" : "11",
+        "id" : "48",
+        "linkedRelationshipId" : "47",
+        "sourceId" : "6",
+        "technology" : "HTTPS Webhook"
+      }, {
+        "description" : "Sends future subscription lifecycle webhooks (FR-PLN-04)",
+        "destinationId" : "7",
+        "id" : "49",
+        "linkedRelationshipId" : "47",
+        "sourceId" : "6",
+        "technology" : "HTTPS Webhook"
+      } ],
+      "tags" : "Element,Software System,External,Future"
+    }, {
+      "containers" : [ {
+        "description" : "Cross-platform learner app for registration, OTP & Persona verification, session search/rooms, LiveKit streaming, blocking/reporting, and practice analytics.",
+        "documentation" : { },
+        "id" : "8",
+        "name" : "Mobile App",
+        "properties" : {
+          "structurizr.dsl.identifier" : "platform.mobileApp"
+        },
+        "relationships" : [ {
+          "description" : "Calls REST API for auth, sessions, creator mute/kick, blocks, reports, profile, notifications, and analytics",
+          "destinationId" : "11",
+          "id" : "33",
+          "sourceId" : "8",
+          "tags" : "Relationship",
+          "technology" : "HTTPS / JSON"
+        }, {
+          "description" : "Streams real-time voice, video, and Data Channel text chat using",
+          "destinationId" : "5",
+          "id" : "36",
+          "sourceId" : "8",
+          "tags" : "Relationship",
+          "technology" : "WebRTC / WSS"
+        } ],
+        "tags" : "Element,Container,Client",
+        "technology" : "Flutter (iOS & Android)"
+      }, {
+        "description" : "Browser-based learner app for registration, OTP & Persona verification, session search/rooms, LiveKit streaming, blocking/reporting, and practice analytics.",
+        "documentation" : { },
+        "id" : "9",
+        "name" : "Web App",
+        "properties" : {
+          "structurizr.dsl.identifier" : "platform.webApp"
+        },
+        "relationships" : [ {
+          "description" : "Calls REST API for auth, sessions, creator mute/kick, blocks, reports, profile, notifications, and analytics",
+          "destinationId" : "11",
+          "id" : "34",
+          "sourceId" : "9",
+          "tags" : "Relationship",
+          "technology" : "HTTPS / JSON"
+        }, {
+          "description" : "Streams real-time voice, video, and Data Channel text chat using",
+          "destinationId" : "5",
+          "id" : "38",
+          "sourceId" : "9",
+          "tags" : "Relationship",
+          "technology" : "WebRTC / WSS"
+        } ],
+        "tags" : "Element,Container,Client",
+        "technology" : "React SPA"
+      }, {
+        "description" : "Isolated admin web interface for reviewing reports, confirming/reversing suspensions, assigning plans, and inspecting audit logs.",
+        "documentation" : { },
+        "id" : "10",
+        "name" : "Admin Web Portal",
+        "properties" : {
+          "structurizr.dsl.identifier" : "platform.adminPortal"
+        },
+        "relationships" : [ {
+          "description" : "Calls admin REST API for reports, suspensions, plan assignments, settings, and audit logs",
+          "destinationId" : "11",
+          "id" : "35",
+          "sourceId" : "10",
+          "tags" : "Relationship",
+          "technology" : "HTTPS / JSON"
+        } ],
+        "tags" : "Element,Container,Client,AdminUI",
+        "technology" : "React SPA"
+      }, {
+        "components" : [ {
+          "description" : "Handles registration, Redis-backed 6-digit email OTP verification (10m TTL, max 5 attempts, 60s resend cooldown), 15m JWT + rotated refresh tokens, multi-device tracking, age/verification guards, and Redis rate limiting (FR-AUTH-01..04, BR-01..03).",
+          "documentation" : { },
+          "id" : "12",
+          "name" : "Auth & Access Module",
+          "properties" : {
+            "structurizr.dsl.identifier" : "platform.backendApi.authModule"
+          },
+          "relationships" : [ {
+            "description" : "Reads/writes user accounts, password hashes, user_devices, and rotated refresh_tokens",
+            "destinationId" : "24",
+            "id" : "50",
+            "sourceId" : "12",
+            "tags" : "Relationship",
+            "technology" : "SQL"
+          }, {
+            "description" : "Stores/validates hashed 10m email OTPs, resend cooldowns, and auth rate limits",
+            "destinationId" : "23",
+            "id" : "52",
+            "sourceId" : "12",
+            "tags" : "Relationship",
+            "technology" : "Redis Protocol"
+          }, {
+            "description" : "Triggers OTP email dispatch",
+            "destinationId" : "20",
+            "id" : "54",
+            "sourceId" : "12",
+            "tags" : "Relationship",
+            "technology" : "In-process"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "NestJS Module"
+        }, {
+          "description" : "Replaceable Persona adapter; initiates inquiries, enforces retry limits, validates HMAC webhooks (<=5m timestamp, idempotency), and enforces unique identity_hash (FR-VER-01..08).",
+          "documentation" : { },
+          "id" : "13",
+          "name" : "Verification Adapter & Webhook Module",
+          "properties" : {
+            "structurizr.dsl.identifier" : "platform.backendApi.verificationModule"
+          },
+          "relationships" : [ {
+            "description" : "Initiates inquiries via replaceable adapter (FR-VER-01..08)",
+            "destinationId" : "3",
+            "id" : "55",
+            "sourceId" : "13",
+            "tags" : "Relationship",
+            "technology" : "HTTPS"
+          }, {
+            "description" : "Stores verified DOB, gender, country, unique identity_hash (BR-04), retry attempts, and webhook idempotency keys",
+            "destinationId" : "24",
+            "id" : "58",
+            "sourceId" : "13",
+            "tags" : "Relationship",
+            "technology" : "SQL"
+          }, {
+            "description" : "Dispatches verification outcome notifications",
+            "destinationId" : "20",
+            "id" : "59",
+            "sourceId" : "13",
+            "tags" : "Relationship",
+            "technology" : "In-process"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "NestJS Module"
+        }, {
+          "description" : "Manages display names, validates JPG/PNG photos (<=5 MB) before R2 upload, and handles account deletion preserving identity_hash (FR-PRO-01..04).",
+          "documentation" : { },
+          "id" : "14",
+          "name" : "Profile & Media Module",
+          "properties" : {
+            "structurizr.dsl.identifier" : "platform.backendApi.profileModule"
+          },
+          "relationships" : [ {
+            "description" : "Updates display name/photo key and deletes account data keeping identity_hash (FR-PRO-04)",
+            "destinationId" : "24",
+            "id" : "60",
+            "sourceId" : "14",
+            "tags" : "Relationship",
+            "technology" : "SQL"
+          }, {
+            "description" : "Uploads and deletes validated JPG/PNG profile photos (<=5 MB)",
+            "destinationId" : "25",
+            "id" : "61",
+            "sourceId" : "14",
+            "tags" : "Relationship",
+            "technology" : "S3 API"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "NestJS Module"
+        }, {
+          "description" : "Creates/searches active sessions using write-time snapshots (age_tier, creator_gender, creator_country, channel, plan limits), executes transactional PostgreSQL locks, issues LiveKit tokens, handles LiveKit webhooks (participant_joined/left, room_finished), schedules BullMQ deadline & ghost-join jobs, writes user_practice_logs, and enforces creator mute/kick (FR-SES-01..15, SEC-13).",
+          "documentation" : { },
+          "id" : "15",
+          "name" : "Session & Matchmaking Module",
+          "properties" : {
+            "structurizr.dsl.identifier" : "platform.backendApi.sessionModule"
+          },
+          "relationships" : [ {
+            "description" : "Executes transactional locks on users/sessions/session_participants, tracks kicked/mute/joined_livekit_at state, and records user_practice_logs",
+            "destinationId" : "24",
+            "id" : "63",
+            "sourceId" : "15",
+            "tags" : "Relationship",
+            "technology" : "SQL"
+          }, {
+            "description" : "Schedules/cancels BullMQ delayed deadline jobs (session FSM, member deadline, ghost-join timeout)",
+            "destinationId" : "23",
+            "id" : "64",
+            "sourceId" : "15",
+            "tags" : "Relationship",
+            "technology" : "Redis / BullMQ"
+          }, {
+            "description" : "Creates/closes rooms, issues participant tokens, server-mutes/unmutes audio, and evicts kicked members",
+            "destinationId" : "5",
+            "id" : "65",
+            "sourceId" : "15",
+            "tags" : "Relationship",
+            "technology" : "LiveKit Server API"
+          }, {
+            "description" : "Checks creator/member blocks during search and join",
+            "destinationId" : "16",
+            "id" : "67",
+            "sourceId" : "15",
+            "tags" : "Relationship",
+            "technology" : "In-process"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "NestJS Module"
+        }, {
+          "description" : "Enforces two-way block visibility walls, pre-join member warnings, unblocking, and real-time in-session block alerts via LiveKit Data Channels (FR-BLK-01..06).",
+          "documentation" : { },
+          "id" : "16",
+          "name" : "Blocking Module",
+          "properties" : {
+            "structurizr.dsl.identifier" : "platform.backendApi.blockingModule"
+          },
+          "relationships" : [ {
+            "description" : "Persists and removes two-way block records (FR-BLK-01/06)",
+            "destinationId" : "24",
+            "id" : "68",
+            "sourceId" : "16",
+            "tags" : "Relationship",
+            "technology" : "SQL"
+          }, {
+            "description" : "Sends in-session block alerts & text-hiding updates via Data Channel (FR-BLK-05)",
+            "destinationId" : "5",
+            "id" : "69",
+            "sourceId" : "16",
+            "tags" : "Relationship",
+            "technology" : "LiveKit Server API"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "NestJS Module"
+        }, {
+          "description" : "Validates active-session co-membership (SEC-11), deduplicates reports per reporter, triggers anonymous warnings, auto-suspends at 5 unique reports (6m expiry), and accepts appeals (FR-REP-01..04).",
+          "documentation" : { },
+          "id" : "17",
+          "name" : "Reporting & Moderation Module",
+          "properties" : {
+            "structurizr.dsl.identifier" : "platform.backendApi.reportingModule"
+          },
+          "relationships" : [ {
+            "description" : "Validates co-membership (SEC-11), persists reports (6m expiry), sets auto-suspension at 5 unique reports, and stores appeals",
+            "destinationId" : "24",
+            "id" : "70",
+            "sourceId" : "17",
+            "tags" : "Relationship",
+            "technology" : "SQL"
+          }, {
+            "description" : "Triggers anonymous report warnings and admin suspension alerts (FR-REP-02/03)",
+            "destinationId" : "20",
+            "id" : "71",
+            "sourceId" : "17",
+            "tags" : "Relationship",
+            "technology" : "In-process"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "NestJS Module"
+        }, {
+          "description" : "Manages data-driven plans, plan prices, and user subscriptions, and provides a replaceable webhook adapter for future Payment Gateway events (FR-PLN-01..04, NFR-MNT-02).",
+          "documentation" : { },
+          "id" : "18",
+          "name" : "Plans & Billing Adapter Module",
+          "properties" : {
+            "structurizr.dsl.identifier" : "platform.backendApi.plansModule"
+          },
+          "relationships" : [ {
+            "description" : "Reads/updates plans, plan_prices, and user subscriptions",
+            "destinationId" : "24",
+            "id" : "72",
+            "sourceId" : "18",
+            "tags" : "Relationship",
+            "technology" : "SQL"
+          }, {
+            "description" : "Integrates future billing adapter and subscription webhooks (FR-PLN-04, NFR-MNT-02)",
+            "destinationId" : "6",
+            "id" : "73",
+            "sourceId" : "18",
+            "tags" : "Relationship",
+            "technology" : "HTTPS & Webhooks"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "NestJS Module"
+        }, {
+          "description" : "Lists reports and suspensions, confirms/reverses automatic suspensions (ban/unban), assigns plans, updates system settings, and writes immutable audit logs (FR-ADM-01..02).",
+          "documentation" : { },
+          "id" : "19",
+          "name" : "Admin & Audit Module",
+          "properties" : {
+            "structurizr.dsl.identifier" : "platform.backendApi.adminModule"
+          },
+          "relationships" : [ {
+            "description" : "Lists reports/suspensions, confirms/reverses suspensions, assigns plans, updates system_settings, and appends audit_logs (FR-ADM-01/02)",
+            "destinationId" : "24",
+            "id" : "76",
+            "sourceId" : "19",
+            "tags" : "Relationship",
+            "technology" : "SQL"
+          }, {
+            "description" : "Triggers suspension and appeal outcome notifications",
+            "destinationId" : "20",
+            "id" : "77",
+            "sourceId" : "19",
+            "tags" : "Relationship",
+            "technology" : "In-process"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "NestJS Module"
+        }, {
+          "description" : "Persists in-app notifications in PostgreSQL and enqueues email jobs into Redis (BullMQ) for Brevo delivery (FR-NOT-01).",
+          "documentation" : { },
+          "id" : "20",
+          "name" : "Notification Module",
+          "properties" : {
+            "structurizr.dsl.identifier" : "platform.backendApi.notificationModule"
+          },
+          "relationships" : [ {
+            "description" : "Persists in-app notifications for learners and admins (FR-NOT-01)",
+            "destinationId" : "24",
+            "id" : "78",
+            "sourceId" : "20",
+            "tags" : "Relationship",
+            "technology" : "SQL"
+          }, {
+            "description" : "Enqueues async email jobs in BullMQ",
+            "destinationId" : "23",
+            "id" : "79",
+            "sourceId" : "20",
+            "tags" : "Relationship",
+            "technology" : "Redis / BullMQ"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "NestJS Module"
+        }, {
+          "description" : "Queries user_practice_logs (start_at, end_at) per user with zero session/partner details stored (FR-ANA-01).",
+          "documentation" : { },
+          "id" : "21",
+          "name" : "Analytics Module",
+          "properties" : {
+            "structurizr.dsl.identifier" : "platform.backendApi.analyticsModule"
+          },
+          "relationships" : [ {
+            "description" : "Queries user_practice_logs (start_at, end_at) per learner (FR-ANA-01)",
+            "destinationId" : "24",
+            "id" : "80",
+            "sourceId" : "21",
+            "tags" : "Relationship",
+            "technology" : "SQL"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "NestJS Module"
+        } ],
+        "description" : "Shared stateless REST API enforcing all business rules, Teen/Adult isolation, transactional session concurrency, creator moderation, blocks, reports, and webhook verification.",
+        "documentation" : { },
+        "id" : "11",
+        "name" : "Backend API",
+        "properties" : {
+          "structurizr.dsl.identifier" : "platform.backendApi"
+        },
+        "relationships" : [ {
+          "description" : "Reads/writes user accounts, password hashes, user_devices, and rotated refresh_tokens",
+          "destinationId" : "24",
+          "id" : "51",
+          "linkedRelationshipId" : "50",
+          "sourceId" : "11",
+          "technology" : "SQL"
+        }, {
+          "description" : "Stores/validates hashed 10m email OTPs, resend cooldowns, and auth rate limits",
+          "destinationId" : "23",
+          "id" : "53",
+          "linkedRelationshipId" : "52",
+          "sourceId" : "11",
+          "technology" : "Redis Protocol"
+        }, {
+          "description" : "Initiates inquiries via replaceable adapter (FR-VER-01..08)",
+          "destinationId" : "3",
+          "id" : "56",
+          "linkedRelationshipId" : "55",
+          "sourceId" : "11",
+          "technology" : "HTTPS"
+        }, {
+          "description" : "Uploads and deletes validated JPG/PNG profile photos (<=5 MB)",
+          "destinationId" : "25",
+          "id" : "62",
+          "linkedRelationshipId" : "61",
+          "sourceId" : "11",
+          "technology" : "S3 API"
+        }, {
+          "description" : "Creates/closes rooms, issues participant tokens, server-mutes/unmutes audio, and evicts kicked members",
+          "destinationId" : "5",
+          "id" : "66",
+          "linkedRelationshipId" : "65",
+          "sourceId" : "11",
+          "technology" : "LiveKit Server API"
+        }, {
+          "description" : "Integrates future billing adapter and subscription webhooks (FR-PLN-04, NFR-MNT-02)",
+          "destinationId" : "6",
+          "id" : "74",
+          "linkedRelationshipId" : "73",
+          "sourceId" : "11",
+          "technology" : "HTTPS & Webhooks"
+        } ],
+        "tags" : "Element,Container",
+        "technology" : "Node.js / NestJS"
+      }, {
+        "description" : "BullMQ worker & scheduler consuming delayed/repeatable jobs from Redis: 2s session & member deadline enforcement, 5m idle room closure, 40s ghost-join seat release, Brevo email dispatch, ended-session purge cron, pending Persona polling, and 6m report expiry.",
+        "documentation" : { },
+        "id" : "22",
+        "name" : "Background Worker",
+        "properties" : {
+          "structurizr.dsl.identifier" : "platform.worker"
+        },
+        "relationships" : [ {
+          "description" : "Consumes BullMQ delayed deadline jobs, ghost-join timeouts, email jobs, and cron triggers",
+          "destinationId" : "23",
+          "id" : "81",
+          "sourceId" : "22",
+          "tags" : "Relationship",
+          "technology" : "Redis / BullMQ"
+        }, {
+          "description" : "Enforces 2s deadlines, 5m idle timers, and 40s ghost-join releases, writes user_practice_logs, purges ended sessions via cron, and expires 6m reports",
+          "destinationId" : "24",
+          "id" : "82",
+          "sourceId" : "22",
+          "tags" : "Relationship",
+          "technology" : "SQL"
+        }, {
+          "description" : "Evicts expired members and closes ended or idle LiveKit rooms",
+          "destinationId" : "5",
+          "id" : "83",
+          "sourceId" : "22",
+          "tags" : "Relationship",
+          "technology" : "LiveKit Server API"
+        }, {
+          "description" : "Polls pending verification statuses via cron so missed webhooks are recovered (FR-VER-08)",
+          "destinationId" : "3",
+          "id" : "84",
+          "sourceId" : "22",
+          "tags" : "Relationship",
+          "technology" : "HTTPS"
+        }, {
+          "description" : "Sends verification OTPs and notification emails",
+          "destinationId" : "4",
+          "id" : "85",
+          "sourceId" : "22",
+          "tags" : "Relationship",
+          "technology" : "HTTPS API / SMTP"
+        } ],
+        "tags" : "Element,Container,Worker",
+        "technology" : "Node.js / NestJS (BullMQ Workers & Cron)"
+      }, {
+        "description" : "In-memory data store holding hashed 10m email verification OTPs (with attempt counts & 60s cooldowns), auth rate-limit counters, and BullMQ job queues.",
+        "documentation" : { },
+        "id" : "23",
+        "name" : "Redis",
+        "properties" : {
+          "structurizr.dsl.identifier" : "platform.redis"
+        },
+        "tags" : "Element,Container,Cache",
+        "technology" : "Redis"
+      }, {
+        "description" : "Stores users, user_devices, refresh_tokens, identity_verifications, plans/prices/subscriptions, active sessions & session_participants (marked ended & cron-purged), user_practice_logs, blocks, reports, suspensions/appeals, in-app notifications, audit_logs, and system_settings.",
+        "documentation" : { },
+        "id" : "24",
+        "name" : "Database",
+        "properties" : {
+          "structurizr.dsl.identifier" : "platform.database"
+        },
+        "tags" : "Element,Container,Database",
+        "technology" : "PostgreSQL"
+      }, {
+        "description" : "Stores server-validated JPG/PNG user profile photos (<= 5 MB; FR-PRO-01).",
+        "documentation" : { },
+        "id" : "25",
+        "name" : "Object Storage",
+        "properties" : {
+          "structurizr.dsl.identifier" : "platform.objectStorage"
+        },
+        "tags" : "Element,Container,Storage",
+        "technology" : "Cloudflare R2"
+      } ],
+      "description" : "Live language-exchange platform enforcing Teen/Adult tier isolation, server authority, real-time text/voice/video sessions (up to 10 seats), blocking, reporting, and moderation.",
+      "documentation" : { },
+      "id" : "7",
+      "name" : "Language Exchange Platform",
+      "properties" : {
+        "structurizr.dsl.identifier" : "platform"
+      },
+      "relationships" : [ {
+        "description" : "Streams real-time voice, video, and Data Channel text chat using",
+        "destinationId" : "5",
+        "id" : "37",
+        "linkedRelationshipId" : "36",
+        "sourceId" : "7",
+        "technology" : "WebRTC / WSS"
+      }, {
+        "description" : "Initiates inquiries via replaceable adapter (FR-VER-01..08)",
+        "destinationId" : "3",
+        "id" : "57",
+        "linkedRelationshipId" : "55",
+        "sourceId" : "7",
+        "technology" : "HTTPS"
+      }, {
+        "description" : "Integrates future billing adapter and subscription webhooks (FR-PLN-04, NFR-MNT-02)",
+        "destinationId" : "6",
+        "id" : "75",
+        "linkedRelationshipId" : "73",
+        "sourceId" : "7",
+        "technology" : "HTTPS & Webhooks"
+      }, {
+        "description" : "Sends verification OTPs and notification emails",
+        "destinationId" : "4",
+        "id" : "86",
+        "linkedRelationshipId" : "85",
+        "sourceId" : "7",
+        "technology" : "HTTPS API / SMTP"
+      } ],
+      "tags" : "Element,Software System"
+    } ]
+  },
+  "name" : "Language Exchange Platform",
+  "properties" : {
+    "structurizr.inspection.error" : "3",
+    "structurizr.dsl" : "d29ya3NwYWNlICJMYW5ndWFnZSBFeGNoYW5nZSBQbGF0Zm9ybSIgIkM0IGFyY2hpdGVjdHVyZSBtb2RlbCBkZXJpdmVkIGZyb20gU1JTIExhbmd1YWdlIEV4Y2hhbmdlIFBsYXRmb3JtIHYxLjAiIHsKCiAgICAhaWRlbnRpZmllcnMgaGllcmFyY2hpY2FsCgogICAgbW9kZWwgewogICAgICAgICMgLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tCiAgICAgICAgIyBQZW9wbGUgKEFjdG9ycykKICAgICAgICAjIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQogICAgICAgIGxlYXJuZXIgPSBwZXJzb24gIkxhbmd1YWdlIExlYXJuZXIiICJHdWVzdCAocmVnaXN0ZXIvbG9naW4pIG9yIHZlcmlmaWVkIHVzZXIgKDEzKyBUZWVuL0FkdWx0KSB3aG8gY3JlYXRlcyBvciBqb2lucyBsaXZlIHNlc3Npb25zLCBtb2RlcmF0ZXMgdGhlaXIgb3duIHNlc3Npb25zLCBibG9ja3MvcmVwb3J0cyBwZWVycywgYW5kIHZpZXdzIHByYWN0aWNlIGFuYWx5dGljcy4iICJQZXJzb24iCiAgICAgICAgYWRtaW4gPSBwZXJzb24gIkFkbWluIiAiUGxhdGZvcm0gbW9kZXJhdG9yIHdobyByZXZpZXdzIHJlcG9ydHMgYW5kIHN1c3BlbnNpb25zLCBjb25maXJtcyBvciByZXZlcnNlcyBiYW5zLCBhc3NpZ25zIHVzZXIgcGxhbnMsIGFuZCByZXZpZXdzIGF1ZGl0IGxvZ3MuIiAiUGVyc29uLEFkbWluIgoKICAgICAgICAjIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQogICAgICAgICMgRXh0ZXJuYWwgU29mdHdhcmUgU3lzdGVtcwogICAgICAgICMgLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tCiAgICAgICAgcGVyc29uYSA9IHNvZnR3YXJlU3lzdGVtICJQZXJzb25hIiAiRXh0ZXJuYWwgSUQgdmVyaWZpY2F0aW9uIHByb3ZpZGVyLiBDYXB0dXJlcyBJRC9zZWxmaWUgZGlyZWN0bHkgZnJvbSBsZWFybmVycyBhbmQgZGVsaXZlcnMgdmVyaWZpZWQgRE9CLCBnZW5kZXIsIGNvdW50cnksIGFuZCB1bmlxdWUgaWRlbnRpdHlfaGFzaCB2aWEgc2lnbmVkIHdlYmhvb2tzLiIgIkV4dGVybmFsIgogICAgICAgIGJyZXZvID0gc29mdHdhcmVTeXN0ZW0gIkJyZXZvIiAiRXh0ZXJuYWwgdHJhbnNhY3Rpb25hbCBlbWFpbCBwcm92aWRlciBkZWxpdmVyaW5nIDEwLW1pbnV0ZSBlbWFpbCB2ZXJpZmljYXRpb24gT1RQcyBhbmQgbm90aWZpY2F0aW9uIGVtYWlscyAod2FybmluZ3MsIHN1c3BlbnNpb25zLCBhcHBlYWxzLCB2ZXJpZmljYXRpb24gcmVzdWx0cykuIiAiRXh0ZXJuYWwiCiAgICAgICAgbGl2ZWtpdCA9IHNvZnR3YXJlU3lzdGVtICJMaXZlS2l0IENsb3VkIiAiTWFuYWdlZCBXZWJSVEMgU0ZVICYgRGF0YSBDaGFubmVsIHNlcnZpY2UgaW4gcHJvZHVjdGlvbiAocnVuIHZpYSBEb2NrZXIgbG9jYWxseSBmb3IgZGV2L3Rlc3RpbmcpLiBIYW5kbGVzIHJlYWwtdGltZSBhdWRpbywgdmlkZW8sIHRleHQgY2hhdCwgc2VydmVyLWVuZm9yY2VkIG11dGUva2ljaywgaW4tc2Vzc2lvbiBibG9jayBhbGVydHMsIGFuZCByb29tL3BhcnRpY2lwYW50IHdlYmhvb2tzIHdpdGggemVybyBtZWRpYSBzdG9yYWdlIChCUi0xMSkuIiAiRXh0ZXJuYWwsUmVhbHRpbWUiCiAgICAgICAgcGF5bWVudEdhdGV3YXkgPSBzb2Z0d2FyZVN5c3RlbSAiUGF5bWVudCBHYXRld2F5IiAiRnV0dXJlIHJlcGxhY2VhYmxlIGV4dGVybmFsIHBheW1lbnQgcHJvdmlkZXIgZHJpdmluZyBhdXRvbWF0ZWQgcGxhbiB1cGdyYWRlcyB2aWEgd2ViaG9va3MgKG91dCBvZiBzY29wZSBmb3IgdjE7IEZSLVBMTi0wNCkuIiAiRXh0ZXJuYWwsRnV0dXJlIgoKICAgICAgICAjIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQogICAgICAgICMgUHJpbWFyeSBTb2Z0d2FyZSBTeXN0ZW0KICAgICAgICAjIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQogICAgICAgIHBsYXRmb3JtID0gc29mdHdhcmVTeXN0ZW0gIkxhbmd1YWdlIEV4Y2hhbmdlIFBsYXRmb3JtIiAiTGl2ZSBsYW5ndWFnZS1leGNoYW5nZSBwbGF0Zm9ybSBlbmZvcmNpbmcgVGVlbi9BZHVsdCB0aWVyIGlzb2xhdGlvbiwgc2VydmVyIGF1dGhvcml0eSwgcmVhbC10aW1lIHRleHQvdm9pY2UvdmlkZW8gc2Vzc2lvbnMgKHVwIHRvIDEwIHNlYXRzKSwgYmxvY2tpbmcsIHJlcG9ydGluZywgYW5kIG1vZGVyYXRpb24uIiB7CgogICAgICAgICAgICBtb2JpbGVBcHAgPSBjb250YWluZXIgIk1vYmlsZSBBcHAiICJDcm9zcy1wbGF0Zm9ybSBsZWFybmVyIGFwcCBmb3IgcmVnaXN0cmF0aW9uLCBPVFAgJiBQZXJzb25hIHZlcmlmaWNhdGlvbiwgc2Vzc2lvbiBzZWFyY2gvcm9vbXMsIExpdmVLaXQgc3RyZWFtaW5nLCBibG9ja2luZy9yZXBvcnRpbmcsIGFuZCBwcmFjdGljZSBhbmFseXRpY3MuIiAiRmx1dHRlciAoaU9TICYgQW5kcm9pZCkiICJDbGllbnQiCiAgICAgICAgICAgIHdlYkFwcCA9IGNvbnRhaW5lciAiV2ViIEFwcCIgIkJyb3dzZXItYmFzZWQgbGVhcm5lciBhcHAgZm9yIHJlZ2lzdHJhdGlvbiwgT1RQICYgUGVyc29uYSB2ZXJpZmljYXRpb24sIHNlc3Npb24gc2VhcmNoL3Jvb21zLCBMaXZlS2l0IHN0cmVhbWluZywgYmxvY2tpbmcvcmVwb3J0aW5nLCBhbmQgcHJhY3RpY2UgYW5hbHl0aWNzLiIgIlJlYWN0IFNQQSIgIkNsaWVudCIKICAgICAgICAgICAgYWRtaW5Qb3J0YWwgPSBjb250YWluZXIgIkFkbWluIFdlYiBQb3J0YWwiICJJc29sYXRlZCBhZG1pbiB3ZWIgaW50ZXJmYWNlIGZvciByZXZpZXdpbmcgcmVwb3J0cywgY29uZmlybWluZy9yZXZlcnNpbmcgc3VzcGVuc2lvbnMsIGFzc2lnbmluZyBwbGFucywgYW5kIGluc3BlY3RpbmcgYXVkaXQgbG9ncy4iICJSZWFjdCBTUEEiICJDbGllbnQsQWRtaW5VSSIKCiAgICAgICAgICAgIGJhY2tlbmRBcGkgPSBjb250YWluZXIgIkJhY2tlbmQgQVBJIiAiU2hhcmVkIHN0YXRlbGVzcyBSRVNUIEFQSSBlbmZvcmNpbmcgYWxsIGJ1c2luZXNzIHJ1bGVzLCBUZWVuL0FkdWx0IGlzb2xhdGlvbiwgdHJhbnNhY3Rpb25hbCBzZXNzaW9uIGNvbmN1cnJlbmN5LCBjcmVhdG9yIG1vZGVyYXRpb24sIGJsb2NrcywgcmVwb3J0cywgYW5kIHdlYmhvb2sgdmVyaWZpY2F0aW9uLiIgIk5vZGUuanMgLyBOZXN0SlMiIHsKCiAgICAgICAgICAgICAgICBhdXRoTW9kdWxlID0gY29tcG9uZW50ICJBdXRoICYgQWNjZXNzIE1vZHVsZSIgIkhhbmRsZXMgcmVnaXN0cmF0aW9uLCBSZWRpcy1iYWNrZWQgNi1kaWdpdCBlbWFpbCBPVFAgdmVyaWZpY2F0aW9uICgxMG0gVFRMLCBtYXggNSBhdHRlbXB0cywgNjBzIHJlc2VuZCBjb29sZG93biksIDE1bSBKV1QgKyByb3RhdGVkIHJlZnJlc2ggdG9rZW5zLCBtdWx0aS1kZXZpY2UgdHJhY2tpbmcsIGFnZS92ZXJpZmljYXRpb24gZ3VhcmRzLCBhbmQgUmVkaXMgcmF0ZSBsaW1pdGluZyAoRlItQVVUSC0wMS4uMDQsIEJSLTAxLi4wMykuIiAiTmVzdEpTIE1vZHVsZSIKICAgICAgICAgICAgICAgIHZlcmlmaWNhdGlvbk1vZHVsZSA9IGNvbXBvbmVudCAiVmVyaWZpY2F0aW9uIEFkYXB0ZXIgJiBXZWJob29rIE1vZHVsZSIgIlJlcGxhY2VhYmxlIFBlcnNvbmEgYWRhcHRlcjsgaW5pdGlhdGVzIGlucXVpcmllcywgZW5mb3JjZXMgcmV0cnkgbGltaXRzLCB2YWxpZGF0ZXMgSE1BQyB3ZWJob29rcyAoPD01bSB0aW1lc3RhbXAsIGlkZW1wb3RlbmN5KSwgYW5kIGVuZm9yY2VzIHVuaXF1ZSBpZGVudGl0eV9oYXNoIChGUi1WRVItMDEuLjA4KS4iICJOZXN0SlMgTW9kdWxlIgogICAgICAgICAgICAgICAgcHJvZmlsZU1vZHVsZSA9IGNvbXBvbmVudCAiUHJvZmlsZSAmIE1lZGlhIE1vZHVsZSIgIk1hbmFnZXMgZGlzcGxheSBuYW1lcywgdmFsaWRhdGVzIEpQRy9QTkcgcGhvdG9zICg8PTUgTUIpIGJlZm9yZSBSMiB1cGxvYWQsIGFuZCBoYW5kbGVzIGFjY291bnQgZGVsZXRpb24gcHJlc2VydmluZyBpZGVudGl0eV9oYXNoIChGUi1QUk8tMDEuLjA0KS4iICJOZXN0SlMgTW9kdWxlIgogICAgICAgICAgICAgICAgc2Vzc2lvbk1vZHVsZSA9IGNvbXBvbmVudCAiU2Vzc2lvbiAmIE1hdGNobWFraW5nIE1vZHVsZSIgIkNyZWF0ZXMvc2VhcmNoZXMgYWN0aXZlIHNlc3Npb25zIHVzaW5nIHdyaXRlLXRpbWUgc25hcHNob3RzIChhZ2VfdGllciwgY3JlYXRvcl9nZW5kZXIsIGNyZWF0b3JfY291bnRyeSwgY2hhbm5lbCwgcGxhbiBsaW1pdHMpLCBleGVjdXRlcyB0cmFuc2FjdGlvbmFsIFBvc3RncmVTUUwgbG9ja3MsIGlzc3VlcyBMaXZlS2l0IHRva2VucywgaGFuZGxlcyBMaXZlS2l0IHdlYmhvb2tzIChwYXJ0aWNpcGFudF9qb2luZWQvbGVmdCwgcm9vbV9maW5pc2hlZCksIHNjaGVkdWxlcyBCdWxsTVEgZGVhZGxpbmUgJiBnaG9zdC1qb2luIGpvYnMsIHdyaXRlcyB1c2VyX3ByYWN0aWNlX2xvZ3MsIGFuZCBlbmZvcmNlcyBjcmVhdG9yIG11dGUva2ljayAoRlItU0VTLTAxLi4xNSwgU0VDLTEzKS4iICJOZXN0SlMgTW9kdWxlIgogICAgICAgICAgICAgICAgYmxvY2tpbmdNb2R1bGUgPSBjb21wb25lbnQgIkJsb2NraW5nIE1vZHVsZSIgIkVuZm9yY2VzIHR3by13YXkgYmxvY2sgdmlzaWJpbGl0eSB3YWxscywgcHJlLWpvaW4gbWVtYmVyIHdhcm5pbmdzLCB1bmJsb2NraW5nLCBhbmQgcmVhbC10aW1lIGluLXNlc3Npb24gYmxvY2sgYWxlcnRzIHZpYSBMaXZlS2l0IERhdGEgQ2hhbm5lbHMgKEZSLUJMSy0wMS4uMDYpLiIgIk5lc3RKUyBNb2R1bGUiCiAgICAgICAgICAgICAgICByZXBvcnRpbmdNb2R1bGUgPSBjb21wb25lbnQgIlJlcG9ydGluZyAmIE1vZGVyYXRpb24gTW9kdWxlIiAiVmFsaWRhdGVzIGFjdGl2ZS1zZXNzaW9uIGNvLW1lbWJlcnNoaXAgKFNFQy0xMSksIGRlZHVwbGljYXRlcyByZXBvcnRzIHBlciByZXBvcnRlciwgdHJpZ2dlcnMgYW5vbnltb3VzIHdhcm5pbmdzLCBhdXRvLXN1c3BlbmRzIGF0IDUgdW5pcXVlIHJlcG9ydHMgKDZtIGV4cGlyeSksIGFuZCBhY2NlcHRzIGFwcGVhbHMgKEZSLVJFUC0wMS4uMDQpLiIgIk5lc3RKUyBNb2R1bGUiCiAgICAgICAgICAgICAgICBwbGFuc01vZHVsZSA9IGNvbXBvbmVudCAiUGxhbnMgJiBCaWxsaW5nIEFkYXB0ZXIgTW9kdWxlIiAiTWFuYWdlcyBkYXRhLWRyaXZlbiBwbGFucywgcGxhbiBwcmljZXMsIGFuZCB1c2VyIHN1YnNjcmlwdGlvbnMsIGFuZCBwcm92aWRlcyBhIHJlcGxhY2VhYmxlIHdlYmhvb2sgYWRhcHRlciBmb3IgZnV0dXJlIFBheW1lbnQgR2F0ZXdheSBldmVudHMgKEZSLVBMTi0wMS4uMDQsIE5GUi1NTlQtMDIpLiIgIk5lc3RKUyBNb2R1bGUiCiAgICAgICAgICAgICAgICBhZG1pbk1vZHVsZSA9IGNvbXBvbmVudCAiQWRtaW4gJiBBdWRpdCBNb2R1bGUiICJMaXN0cyByZXBvcnRzIGFuZCBzdXNwZW5zaW9ucywgY29uZmlybXMvcmV2ZXJzZXMgYXV0b21hdGljIHN1c3BlbnNpb25zIChiYW4vdW5iYW4pLCBhc3NpZ25zIHBsYW5zLCB1cGRhdGVzIHN5c3RlbSBzZXR0aW5ncywgYW5kIHdyaXRlcyBpbW11dGFibGUgYXVkaXQgbG9ncyAoRlItQURNLTAxLi4wMikuIiAiTmVzdEpTIE1vZHVsZSIKICAgICAgICAgICAgICAgIG5vdGlmaWNhdGlvbk1vZHVsZSA9IGNvbXBvbmVudCAiTm90aWZpY2F0aW9uIE1vZHVsZSIgIlBlcnNpc3RzIGluLWFwcCBub3RpZmljYXRpb25zIGluIFBvc3RncmVTUUwgYW5kIGVucXVldWVzIGVtYWlsIGpvYnMgaW50byBSZWRpcyAoQnVsbE1RKSBmb3IgQnJldm8gZGVsaXZlcnkgKEZSLU5PVC0wMSkuIiAiTmVzdEpTIE1vZHVsZSIKICAgICAgICAgICAgICAgIGFuYWx5dGljc01vZHVsZSA9IGNvbXBvbmVudCAiQW5hbHl0aWNzIE1vZHVsZSIgIlF1ZXJpZXMgdXNlcl9wcmFjdGljZV9sb2dzIChzdGFydF9hdCwgZW5kX2F0KSBwZXIgdXNlciB3aXRoIHplcm8gc2Vzc2lvbi9wYXJ0bmVyIGRldGFpbHMgc3RvcmVkIChGUi1BTkEtMDEpLiIgIk5lc3RKUyBNb2R1bGUiCiAgICAgICAgICAgIH0KCiAgICAgICAgICAgIHdvcmtlciA9IGNvbnRhaW5lciAiQmFja2dyb3VuZCBXb3JrZXIiICJCdWxsTVEgd29ya2VyICYgc2NoZWR1bGVyIGNvbnN1bWluZyBkZWxheWVkL3JlcGVhdGFibGUgam9icyBmcm9tIFJlZGlzOiAycyBzZXNzaW9uICYgbWVtYmVyIGRlYWRsaW5lIGVuZm9yY2VtZW50LCA1bSBpZGxlIHJvb20gY2xvc3VyZSwgNDBzIGdob3N0LWpvaW4gc2VhdCByZWxlYXNlLCBCcmV2byBlbWFpbCBkaXNwYXRjaCwgZW5kZWQtc2Vzc2lvbiBwdXJnZSBjcm9uLCBwZW5kaW5nIFBlcnNvbmEgcG9sbGluZywgYW5kIDZtIHJlcG9ydCBleHBpcnkuIiAiTm9kZS5qcyAvIE5lc3RKUyAoQnVsbE1RIFdvcmtlcnMgJiBDcm9uKSIgIldvcmtlciIKCiAgICAgICAgICAgIHJlZGlzID0gY29udGFpbmVyICJSZWRpcyIgIkluLW1lbW9yeSBkYXRhIHN0b3JlIGhvbGRpbmcgaGFzaGVkIDEwbSBlbWFpbCB2ZXJpZmljYXRpb24gT1RQcyAod2l0aCBhdHRlbXB0IGNvdW50cyAmIDYwcyBjb29sZG93bnMpLCBhdXRoIHJhdGUtbGltaXQgY291bnRlcnMsIGFuZCBCdWxsTVEgam9iIHF1ZXVlcy4iICJSZWRpcyIgIkNhY2hlIgogICAgICAgICAgICBkYXRhYmFzZSA9IGNvbnRhaW5lciAiRGF0YWJhc2UiICJTdG9yZXMgdXNlcnMsIHVzZXJfZGV2aWNlcywgcmVmcmVzaF90b2tlbnMsIGlkZW50aXR5X3ZlcmlmaWNhdGlvbnMsIHBsYW5zL3ByaWNlcy9zdWJzY3JpcHRpb25zLCBhY3RpdmUgc2Vzc2lvbnMgJiBzZXNzaW9uX3BhcnRpY2lwYW50cyAobWFya2VkIGVuZGVkICYgY3Jvbi1wdXJnZWQpLCB1c2VyX3ByYWN0aWNlX2xvZ3MsIGJsb2NrcywgcmVwb3J0cywgc3VzcGVuc2lvbnMvYXBwZWFscywgaW4tYXBwIG5vdGlmaWNhdGlvbnMsIGF1ZGl0X2xvZ3MsIGFuZCBzeXN0ZW1fc2V0dGluZ3MuIiAiUG9zdGdyZVNRTCIgIkRhdGFiYXNlIgogICAgICAgICAgICBvYmplY3RTdG9yYWdlID0gY29udGFpbmVyICJPYmplY3QgU3RvcmFnZSIgIlN0b3JlcyBzZXJ2ZXItdmFsaWRhdGVkIEpQRy9QTkcgdXNlciBwcm9maWxlIHBob3RvcyAoPD0gNSBNQjsgRlItUFJPLTAxKS4iICJDbG91ZGZsYXJlIFIyIiAiU3RvcmFnZSIKICAgICAgICB9CgogICAgICAgICMgLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tCiAgICAgICAgIyBSZWxhdGlvbnNoaXBzOiBQZW9wbGUgPC0+IFN5c3RlbXMgJiBDb250YWluZXJzCiAgICAgICAgIyAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0KICAgICAgICBsZWFybmVyIC0+IHBsYXRmb3JtLm1vYmlsZUFwcCAiUmVnaXN0ZXJzLCB2ZXJpZmllcywgc2VhcmNoZXMvam9pbnMgc2Vzc2lvbnMsIHN0cmVhbXMsIG1vZGVyYXRlcyBvd24gc2Vzc2lvbnMsIGJsb2NrcywgYW5kIHJlcG9ydHMgcGVlcnMgdXNpbmciICJGbHV0dGVyIFVJIgogICAgICAgIGxlYXJuZXIgLT4gcGxhdGZvcm0ud2ViQXBwICJSZWdpc3RlcnMsIHZlcmlmaWVzLCBzZWFyY2hlcy9qb2lucyBzZXNzaW9ucywgc3RyZWFtcywgbW9kZXJhdGVzIG93biBzZXNzaW9ucywgYmxvY2tzLCBhbmQgcmVwb3J0cyBwZWVycyB1c2luZyIgIkhUVFBTIC8gQnJvd3NlciIKICAgICAgICBsZWFybmVyIC0+IHBlcnNvbmEgIlN1Ym1pdHMgZ292ZXJubWVudCBJRCBhbmQgc2VsZmllIGRpcmVjdGx5IChJRCBpbWFnZXMgbmV2ZXIgdG91Y2ggcGxhdGZvcm07IEZSLVZFUi0wNykiICJIVFRQUyAvIFBlcnNvbmEgRmxvdyIKICAgICAgICBhZG1pbiAtPiBwbGF0Zm9ybS5hZG1pblBvcnRhbCAiUmV2aWV3cyByZXBvcnRzLCBjb25maXJtcy9yZXZlcnNlcyBzdXNwZW5zaW9ucywgYXNzaWducyBwbGFucywgYW5kIGluc3BlY3RzIGF1ZGl0IGxvZ3MgdXNpbmciICJIVFRQUyAvIEJyb3dzZXIiCgogICAgICAgIGJyZXZvIC0+IGxlYXJuZXIgIkRlbGl2ZXJzIDEwbSBlbWFpbCB2ZXJpZmljYXRpb24gT1RQcyBhbmQgd2FybmluZy9zdXNwZW5zaW9uL2FwcGVhbC92ZXJpZmljYXRpb24gZW1haWxzIHRvIiAiU01UUCAvIEVtYWlsIgoKICAgICAgICAjIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQogICAgICAgICMgUmVsYXRpb25zaGlwczogQ2xpZW50IEFwcHMgPC0+IEJhY2tlbmQgJiBMaXZlS2l0CiAgICAgICAgIyAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0KICAgICAgICBwbGF0Zm9ybS5tb2JpbGVBcHAgLT4gcGxhdGZvcm0uYmFja2VuZEFwaSAiQ2FsbHMgUkVTVCBBUEkgZm9yIGF1dGgsIHNlc3Npb25zLCBjcmVhdG9yIG11dGUva2ljaywgYmxvY2tzLCByZXBvcnRzLCBwcm9maWxlLCBub3RpZmljYXRpb25zLCBhbmQgYW5hbHl0aWNzIiAiSFRUUFMgLyBKU09OIgogICAgICAgIHBsYXRmb3JtLndlYkFwcCAtPiBwbGF0Zm9ybS5iYWNrZW5kQXBpICJDYWxscyBSRVNUIEFQSSBmb3IgYXV0aCwgc2Vzc2lvbnMsIGNyZWF0b3IgbXV0ZS9raWNrLCBibG9ja3MsIHJlcG9ydHMsIHByb2ZpbGUsIG5vdGlmaWNhdGlvbnMsIGFuZCBhbmFseXRpY3MiICJIVFRQUyAvIEpTT04iCiAgICAgICAgcGxhdGZvcm0uYWRtaW5Qb3J0YWwgLT4gcGxhdGZvcm0uYmFja2VuZEFwaSAiQ2FsbHMgYWRtaW4gUkVTVCBBUEkgZm9yIHJlcG9ydHMsIHN1c3BlbnNpb25zLCBwbGFuIGFzc2lnbm1lbnRzLCBzZXR0aW5ncywgYW5kIGF1ZGl0IGxvZ3MiICJIVFRQUyAvIEpTT04iCgogICAgICAgIHBsYXRmb3JtLm1vYmlsZUFwcCAtPiBsaXZla2l0ICJTdHJlYW1zIHJlYWwtdGltZSB2b2ljZSwgdmlkZW8sIGFuZCBEYXRhIENoYW5uZWwgdGV4dCBjaGF0IHVzaW5nIiAiV2ViUlRDIC8gV1NTIgogICAgICAgIHBsYXRmb3JtLndlYkFwcCAtPiBsaXZla2l0ICJTdHJlYW1zIHJlYWwtdGltZSB2b2ljZSwgdmlkZW8sIGFuZCBEYXRhIENoYW5uZWwgdGV4dCBjaGF0IHVzaW5nIiAiV2ViUlRDIC8gV1NTIgoKICAgICAgICBsaXZla2l0IC0+IHBsYXRmb3JtLm1vYmlsZUFwcCAiRGVsaXZlcnMgcmVhbC10aW1lIG1lZGlhLCB0ZXh0IGNoYXQsIGJsb2NrIGFsZXJ0cywgc2VydmVyLW11dGUgc3RhdGUsIGFuZCBraWNrL2RlYWRsaW5lIGRpc2Nvbm5lY3RzIHRvIiAiV2ViUlRDIC8gV1NTIgogICAgICAgIGxpdmVraXQgLT4gcGxhdGZvcm0ud2ViQXBwICJEZWxpdmVycyByZWFsLXRpbWUgbWVkaWEsIHRleHQgY2hhdCwgYmxvY2sgYWxlcnRzLCBzZXJ2ZXItbXV0ZSBzdGF0ZSwgYW5kIGtpY2svZGVhZGxpbmUgZGlzY29ubmVjdHMgdG8iICJXZWJSVEMgLyBXU1MiCgogICAgICAgICMgLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tCiAgICAgICAgIyBSZWxhdGlvbnNoaXBzOiBFeHRlcm5hbCBXZWJob29rcyAtPiBCYWNrZW5kIEFQSSBDb21wb25lbnRzCiAgICAgICAgIyAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0KICAgICAgICBwZXJzb25hIC0+IHBsYXRmb3JtLmJhY2tlbmRBcGkudmVyaWZpY2F0aW9uTW9kdWxlICJTZW5kcyBITUFDLXNpZ25lZCB2ZXJpZmljYXRpb24gcmVzdWx0IHdlYmhvb2tzICg8PTVtIHRpbWVzdGFtcCwgcmV0cmllZCB1cCB0byA3Mmg7IEZSLVZFUi0wMi8wMy8wOCkiICJIVFRQUyBXZWJob29rIgogICAgICAgIGxpdmVraXQgLT4gcGxhdGZvcm0uYmFja2VuZEFwaS5zZXNzaW9uTW9kdWxlICJTZW5kcyBzaWduZWQgcm9vbS9wYXJ0aWNpcGFudCB3ZWJob29rcyAocGFydGljaXBhbnRfam9pbmVkLCBwYXJ0aWNpcGFudF9sZWZ0LCByb29tX2ZpbmlzaGVkOyBGUi1TRVMtMDgpIiAiSFRUUFMgV2ViaG9vayIKICAgICAgICBwYXltZW50R2F0ZXdheSAtPiBwbGF0Zm9ybS5iYWNrZW5kQXBpLnBsYW5zTW9kdWxlICJTZW5kcyBmdXR1cmUgc3Vic2NyaXB0aW9uIGxpZmVjeWNsZSB3ZWJob29rcyAoRlItUExOLTA0KSIgIkhUVFBTIFdlYmhvb2siCgogICAgICAgICMgLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tCiAgICAgICAgIyBSZWxhdGlvbnNoaXBzOiBCYWNrZW5kIEFQSSBDb21wb25lbnRzIC0+IEludGVybmFsICYgRXh0ZXJuYWwgVGFyZ2V0cwogICAgICAgICMgLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tCiAgICAgICAgcGxhdGZvcm0uYmFja2VuZEFwaS5hdXRoTW9kdWxlIC0+IHBsYXRmb3JtLmRhdGFiYXNlICJSZWFkcy93cml0ZXMgdXNlciBhY2NvdW50cywgcGFzc3dvcmQgaGFzaGVzLCB1c2VyX2RldmljZXMsIGFuZCByb3RhdGVkIHJlZnJlc2hfdG9rZW5zIiAiU1FMIgogICAgICAgIHBsYXRmb3JtLmJhY2tlbmRBcGkuYXV0aE1vZHVsZSAtPiBwbGF0Zm9ybS5yZWRpcyAiU3RvcmVzL3ZhbGlkYXRlcyBoYXNoZWQgMTBtIGVtYWlsIE9UUHMsIHJlc2VuZCBjb29sZG93bnMsIGFuZCBhdXRoIHJhdGUgbGltaXRzIiAiUmVkaXMgUHJvdG9jb2wiCiAgICAgICAgcGxhdGZvcm0uYmFja2VuZEFwaS5hdXRoTW9kdWxlIC0+IHBsYXRmb3JtLmJhY2tlbmRBcGkubm90aWZpY2F0aW9uTW9kdWxlICJUcmlnZ2VycyBPVFAgZW1haWwgZGlzcGF0Y2giICJJbi1wcm9jZXNzIgoKICAgICAgICBwbGF0Zm9ybS5iYWNrZW5kQXBpLnZlcmlmaWNhdGlvbk1vZHVsZSAtPiBwZXJzb25hICJJbml0aWF0ZXMgaW5xdWlyaWVzIHZpYSByZXBsYWNlYWJsZSBhZGFwdGVyIChGUi1WRVItMDEuLjA4KSIgIkhUVFBTIgogICAgICAgIHBsYXRmb3JtLmJhY2tlbmRBcGkudmVyaWZpY2F0aW9uTW9kdWxlIC0+IHBsYXRmb3JtLmRhdGFiYXNlICJTdG9yZXMgdmVyaWZpZWQgRE9CLCBnZW5kZXIsIGNvdW50cnksIHVuaXF1ZSBpZGVudGl0eV9oYXNoIChCUi0wNCksIHJldHJ5IGF0dGVtcHRzLCBhbmQgd2ViaG9vayBpZGVtcG90ZW5jeSBrZXlzIiAiU1FMIgogICAgICAgIHBsYXRmb3JtLmJhY2tlbmRBcGkudmVyaWZpY2F0aW9uTW9kdWxlIC0+IHBsYXRmb3JtLmJhY2tlbmRBcGkubm90aWZpY2F0aW9uTW9kdWxlICJEaXNwYXRjaGVzIHZlcmlmaWNhdGlvbiBvdXRjb21lIG5vdGlmaWNhdGlvbnMiICJJbi1wcm9jZXNzIgoKICAgICAgICBwbGF0Zm9ybS5iYWNrZW5kQXBpLnByb2ZpbGVNb2R1bGUgLT4gcGxhdGZvcm0uZGF0YWJhc2UgIlVwZGF0ZXMgZGlzcGxheSBuYW1lL3Bob3RvIGtleSBhbmQgZGVsZXRlcyBhY2NvdW50IGRhdGEga2VlcGluZyBpZGVudGl0eV9oYXNoIChGUi1QUk8tMDQpIiAiU1FMIgogICAgICAgIHBsYXRmb3JtLmJhY2tlbmRBcGkucHJvZmlsZU1vZHVsZSAtPiBwbGF0Zm9ybS5vYmplY3RTdG9yYWdlICJVcGxvYWRzIGFuZCBkZWxldGVzIHZhbGlkYXRlZCBKUEcvUE5HIHByb2ZpbGUgcGhvdG9zICg8PTUgTUIpIiAiUzMgQVBJIgoKICAgICAgICBwbGF0Zm9ybS5iYWNrZW5kQXBpLnNlc3Npb25Nb2R1bGUgLT4gcGxhdGZvcm0uZGF0YWJhc2UgIkV4ZWN1dGVzIHRyYW5zYWN0aW9uYWwgbG9ja3Mgb24gdXNlcnMvc2Vzc2lvbnMvc2Vzc2lvbl9wYXJ0aWNpcGFudHMsIHRyYWNrcyBraWNrZWQvbXV0ZS9qb2luZWRfbGl2ZWtpdF9hdCBzdGF0ZSwgYW5kIHJlY29yZHMgdXNlcl9wcmFjdGljZV9sb2dzIiAiU1FMIgogICAgICAgIHBsYXRmb3JtLmJhY2tlbmRBcGkuc2Vzc2lvbk1vZHVsZSAtPiBwbGF0Zm9ybS5yZWRpcyAiU2NoZWR1bGVzL2NhbmNlbHMgQnVsbE1RIGRlbGF5ZWQgZGVhZGxpbmUgam9icyAoc2Vzc2lvbiBGU00sIG1lbWJlciBkZWFkbGluZSwgZ2hvc3Qtam9pbiB0aW1lb3V0KSIgIlJlZGlzIC8gQnVsbE1RIgogICAgICAgIHBsYXRmb3JtLmJhY2tlbmRBcGkuc2Vzc2lvbk1vZHVsZSAtPiBsaXZla2l0ICJDcmVhdGVzL2Nsb3NlcyByb29tcywgaXNzdWVzIHBhcnRpY2lwYW50IHRva2Vucywgc2VydmVyLW11dGVzL3VubXV0ZXMgYXVkaW8sIGFuZCBldmljdHMga2lja2VkIG1lbWJlcnMiICJMaXZlS2l0IFNlcnZlciBBUEkiCiAgICAgICAgcGxhdGZvcm0uYmFja2VuZEFwaS5zZXNzaW9uTW9kdWxlIC0+IHBsYXRmb3JtLmJhY2tlbmRBcGkuYmxvY2tpbmdNb2R1bGUgIkNoZWNrcyBjcmVhdG9yL21lbWJlciBibG9ja3MgZHVyaW5nIHNlYXJjaCBhbmQgam9pbiIgIkluLXByb2Nlc3MiCgogICAgICAgIHBsYXRmb3JtLmJhY2tlbmRBcGkuYmxvY2tpbmdNb2R1bGUgLT4gcGxhdGZvcm0uZGF0YWJhc2UgIlBlcnNpc3RzIGFuZCByZW1vdmVzIHR3by13YXkgYmxvY2sgcmVjb3JkcyAoRlItQkxLLTAxLzA2KSIgIlNRTCIKICAgICAgICBwbGF0Zm9ybS5iYWNrZW5kQXBpLmJsb2NraW5nTW9kdWxlIC0+IGxpdmVraXQgIlNlbmRzIGluLXNlc3Npb24gYmxvY2sgYWxlcnRzICYgdGV4dC1oaWRpbmcgdXBkYXRlcyB2aWEgRGF0YSBDaGFubmVsIChGUi1CTEstMDUpIiAiTGl2ZUtpdCBTZXJ2ZXIgQVBJIgoKICAgICAgICBwbGF0Zm9ybS5iYWNrZW5kQXBpLnJlcG9ydGluZ01vZHVsZSAtPiBwbGF0Zm9ybS5kYXRhYmFzZSAiVmFsaWRhdGVzIGNvLW1lbWJlcnNoaXAgKFNFQy0xMSksIHBlcnNpc3RzIHJlcG9ydHMgKDZtIGV4cGlyeSksIHNldHMgYXV0by1zdXNwZW5zaW9uIGF0IDUgdW5pcXVlIHJlcG9ydHMsIGFuZCBzdG9yZXMgYXBwZWFscyIgIlNRTCIKICAgICAgICBwbGF0Zm9ybS5iYWNrZW5kQXBpLnJlcG9ydGluZ01vZHVsZSAtPiBwbGF0Zm9ybS5iYWNrZW5kQXBpLm5vdGlmaWNhdGlvbk1vZHVsZSAiVHJpZ2dlcnMgYW5vbnltb3VzIHJlcG9ydCB3YXJuaW5ncyBhbmQgYWRtaW4gc3VzcGVuc2lvbiBhbGVydHMgKEZSLVJFUC0wMi8wMykiICJJbi1wcm9jZXNzIgoKICAgICAgICBwbGF0Zm9ybS5iYWNrZW5kQXBpLnBsYW5zTW9kdWxlIC0+IHBsYXRmb3JtLmRhdGFiYXNlICJSZWFkcy91cGRhdGVzIHBsYW5zLCBwbGFuX3ByaWNlcywgYW5kIHVzZXIgc3Vic2NyaXB0aW9ucyIgIlNRTCIKICAgICAgICBwbGF0Zm9ybS5iYWNrZW5kQXBpLnBsYW5zTW9kdWxlIC0+IHBheW1lbnRHYXRld2F5ICJJbnRlZ3JhdGVzIGZ1dHVyZSBiaWxsaW5nIGFkYXB0ZXIgYW5kIHN1YnNjcmlwdGlvbiB3ZWJob29rcyAoRlItUExOLTA0LCBORlItTU5ULTAyKSIgIkhUVFBTICYgV2ViaG9va3MiCgogICAgICAgIHBsYXRmb3JtLmJhY2tlbmRBcGkuYWRtaW5Nb2R1bGUgLT4gcGxhdGZvcm0uZGF0YWJhc2UgIkxpc3RzIHJlcG9ydHMvc3VzcGVuc2lvbnMsIGNvbmZpcm1zL3JldmVyc2VzIHN1c3BlbnNpb25zLCBhc3NpZ25zIHBsYW5zLCB1cGRhdGVzIHN5c3RlbV9zZXR0aW5ncywgYW5kIGFwcGVuZHMgYXVkaXRfbG9ncyAoRlItQURNLTAxLzAyKSIgIlNRTCIKICAgICAgICBwbGF0Zm9ybS5iYWNrZW5kQXBpLmFkbWluTW9kdWxlIC0+IHBsYXRmb3JtLmJhY2tlbmRBcGkubm90aWZpY2F0aW9uTW9kdWxlICJUcmlnZ2VycyBzdXNwZW5zaW9uIGFuZCBhcHBlYWwgb3V0Y29tZSBub3RpZmljYXRpb25zIiAiSW4tcHJvY2VzcyIKCiAgICAgICAgcGxhdGZvcm0uYmFja2VuZEFwaS5ub3RpZmljYXRpb25Nb2R1bGUgLT4gcGxhdGZvcm0uZGF0YWJhc2UgIlBlcnNpc3RzIGluLWFwcCBub3RpZmljYXRpb25zIGZvciBsZWFybmVycyBhbmQgYWRtaW5zIChGUi1OT1QtMDEpIiAiU1FMIgogICAgICAgIHBsYXRmb3JtLmJhY2tlbmRBcGkubm90aWZpY2F0aW9uTW9kdWxlIC0+IHBsYXRmb3JtLnJlZGlzICJFbnF1ZXVlcyBhc3luYyBlbWFpbCBqb2JzIGluIEJ1bGxNUSIgIlJlZGlzIC8gQnVsbE1RIgoKICAgICAgICBwbGF0Zm9ybS5iYWNrZW5kQXBpLmFuYWx5dGljc01vZHVsZSAtPiBwbGF0Zm9ybS5kYXRhYmFzZSAiUXVlcmllcyB1c2VyX3ByYWN0aWNlX2xvZ3MgKHN0YXJ0X2F0LCBlbmRfYXQpIHBlciBsZWFybmVyIChGUi1BTkEtMDEpIiAiU1FMIgoKICAgICAgICAjIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQogICAgICAgICMgUmVsYXRpb25zaGlwczogQmFja2dyb3VuZCBXb3JrZXIKICAgICAgICAjIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQogICAgICAgIHBsYXRmb3JtLndvcmtlciAtPiBwbGF0Zm9ybS5yZWRpcyAiQ29uc3VtZXMgQnVsbE1RIGRlbGF5ZWQgZGVhZGxpbmUgam9icywgZ2hvc3Qtam9pbiB0aW1lb3V0cywgZW1haWwgam9icywgYW5kIGNyb24gdHJpZ2dlcnMiICJSZWRpcyAvIEJ1bGxNUSIKICAgICAgICBwbGF0Zm9ybS53b3JrZXIgLT4gcGxhdGZvcm0uZGF0YWJhc2UgIkVuZm9yY2VzIDJzIGRlYWRsaW5lcywgNW0gaWRsZSB0aW1lcnMsIGFuZCA0MHMgZ2hvc3Qtam9pbiByZWxlYXNlcywgd3JpdGVzIHVzZXJfcHJhY3RpY2VfbG9ncywgcHVyZ2VzIGVuZGVkIHNlc3Npb25zIHZpYSBjcm9uLCBhbmQgZXhwaXJlcyA2bSByZXBvcnRzIiAiU1FMIgogICAgICAgIHBsYXRmb3JtLndvcmtlciAtPiBsaXZla2l0ICJFdmljdHMgZXhwaXJlZCBtZW1iZXJzIGFuZCBjbG9zZXMgZW5kZWQgb3IgaWRsZSBMaXZlS2l0IHJvb21zIiAiTGl2ZUtpdCBTZXJ2ZXIgQVBJIgogICAgICAgIHBsYXRmb3JtLndvcmtlciAtPiBwZXJzb25hICJQb2xscyBwZW5kaW5nIHZlcmlmaWNhdGlvbiBzdGF0dXNlcyB2aWEgY3JvbiBzbyBtaXNzZWQgd2ViaG9va3MgYXJlIHJlY292ZXJlZCAoRlItVkVSLTA4KSIgIkhUVFBTIgogICAgICAgIHBsYXRmb3JtLndvcmtlciAtPiBicmV2byAiU2VuZHMgdmVyaWZpY2F0aW9uIE9UUHMgYW5kIG5vdGlmaWNhdGlvbiBlbWFpbHMiICJIVFRQUyBBUEkgLyBTTVRQIgogICAgfQoKICAgIHZpZXdzIHsKICAgICAgICAjIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQogICAgICAgICMgTGV2ZWwgMTogU3lzdGVtIENvbnRleHQKICAgICAgICAjIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQogICAgICAgIHN5c3RlbUNvbnRleHQgcGxhdGZvcm0gIlN5c3RlbUNvbnRleHQiICJMZXZlbCAxOiBTeXN0ZW0gQ29udGV4dCBmb3IgTGFuZ3VhZ2UgRXhjaGFuZ2UgUGxhdGZvcm0sIGFjdG9ycywgYW5kIGV4dGVybmFsIHN5c3RlbXMgKFBlcnNvbmEsIEJyZXZvLCBMaXZlS2l0IENsb3VkKS4iIHsKICAgICAgICAgICAgaW5jbHVkZSAqCiAgICAgICAgICAgIGV4Y2x1ZGUgInBlcnNvbmEgLT4gcGxhdGZvcm0iCiAgICAgICAgICAgIGV4Y2x1ZGUgImxpdmVraXQgLT4gcGxhdGZvcm0iCiAgICAgICAgICAgIGV4Y2x1ZGUgInBheW1lbnRHYXRld2F5IC0+IHBsYXRmb3JtIgogICAgICAgICAgICBhdXRvTGF5b3V0IHRiCiAgICAgICAgfQoKICAgICAgICAjIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQogICAgICAgICMgTGV2ZWwgMjogQ29udGFpbmVycwogICAgICAgICMgLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tCiAgICAgICAgY29udGFpbmVyIHBsYXRmb3JtICJDb250YWluZXJzIiAiTGV2ZWwgMjogQ29udGFpbmVycyBpbnNpZGUgTGFuZ3VhZ2UgRXhjaGFuZ2UgUGxhdGZvcm0gKEZsdXR0ZXIsIFJlYWN0LCBOZXN0SlMgQVBJICYgQnVsbE1RIFdvcmtlciwgUmVkaXMsIFBvc3RncmVTUUwsIENsb3VkZmxhcmUgUjIpICsgTGl2ZUtpdCBDbG91ZCAmIEJyZXZvLiIgewogICAgICAgICAgICBpbmNsdWRlICoKICAgICAgICAgICAgZXhjbHVkZSAibGl2ZWtpdCAtPiBwbGF0Zm9ybS5tb2JpbGVBcHAiCiAgICAgICAgICAgIGV4Y2x1ZGUgImxpdmVraXQgLT4gcGxhdGZvcm0ud2ViQXBwIgogICAgICAgICAgICBleGNsdWRlICJsaXZla2l0IC0+IHBsYXRmb3JtLmJhY2tlbmRBcGkiCiAgICAgICAgICAgIGV4Y2x1ZGUgInBlcnNvbmEgLT4gcGxhdGZvcm0uYmFja2VuZEFwaSIKICAgICAgICAgICAgZXhjbHVkZSAicGF5bWVudEdhdGV3YXkgLT4gcGxhdGZvcm0uYmFja2VuZEFwaSIKICAgICAgICAgICAgYXV0b0xheW91dCB0YgogICAgICAgIH0KCiAgICAgICAgIyAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0KICAgICAgICAjIExldmVsIDM6IEJhY2tlbmQgQVBJIENvbXBvbmVudHMKICAgICAgICAjIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQogICAgICAgIGNvbXBvbmVudCBwbGF0Zm9ybS5iYWNrZW5kQXBpICJCYWNrZW5kQXBpQ29tcG9uZW50cyIgIkxldmVsIDM6IE1vZHVsYXIgTmVzdEpTIGNvbXBvbmVudHMgaW5zaWRlIEJhY2tlbmQgQVBJLiIgewogICAgICAgICAgICBpbmNsdWRlICoKICAgICAgICAgICAgZXhjbHVkZSAicGVyc29uYSAtPiBwbGF0Zm9ybS5iYWNrZW5kQXBpLnZlcmlmaWNhdGlvbk1vZHVsZSIKICAgICAgICAgICAgZXhjbHVkZSAibGl2ZWtpdCAtPiBwbGF0Zm9ybS5iYWNrZW5kQXBpLnNlc3Npb25Nb2R1bGUiCiAgICAgICAgICAgIGV4Y2x1ZGUgInBheW1lbnRHYXRld2F5IC0+IHBsYXRmb3JtLmJhY2tlbmRBcGkucGxhbnNNb2R1bGUiCiAgICAgICAgICAgIGF1dG9MYXlvdXQgbHIKICAgICAgICB9CgogICAgICAgICMgLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tCiAgICAgICAgIyBEeW5hbWljIFZpZXcgMTogUGVlciBCbG9ja2luZyBGbG93IChGUi1CTEstMDEuLjA2LCBTRUMtMDQpCiAgICAgICAgIyAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0KICAgICAgICBkeW5hbWljIHBsYXRmb3JtICJCbG9ja0xlYXJuZXJGbG93IiAiSG93IHBlZXIgYmxvY2tpbmcgaXMgbWVkaWF0ZWQgdGhyb3VnaCB0aGUgcGxhdGZvcm0gZnJvbSBNb2JpbGUgb3IgV2ViIHdpdGhvdXQgbm90aWZ5aW5nIHRoZSBibG9ja2VkIGxlYXJuZXIgKEZSLUJMSy0wMS4uMDYpLiIgewogICAgICAgICAgICBsZWFybmVyIC0+IHBsYXRmb3JtLm1vYmlsZUFwcCAiQ2xpY2tzICdCbG9jayB1c2VyJyAoTW9iaWxlKSIKICAgICAgICAgICAgbGVhcm5lciAtPiBwbGF0Zm9ybS53ZWJBcHAgIkNsaWNrcyAnQmxvY2sgdXNlcicgKFdlYikiCiAgICAgICAgICAgIHBsYXRmb3JtLm1vYmlsZUFwcCAtPiBwbGF0Zm9ybS5iYWNrZW5kQXBpICJQT1NUIC9ibG9ja3Mve3RhcmdldFVzZXJJZH0iCiAgICAgICAgICAgIHBsYXRmb3JtLndlYkFwcCAtPiBwbGF0Zm9ybS5iYWNrZW5kQXBpICJQT1NUIC9ibG9ja3Mve3RhcmdldFVzZXJJZH0iCiAgICAgICAgICAgIHBsYXRmb3JtLmJhY2tlbmRBcGkgLT4gcGxhdGZvcm0uZGF0YWJhc2UgIlN0b3JlcyB0d28td2F5IGJsb2NrIHJlY29yZCAobmV2ZXIgbm90aWZpZXMgdGFyZ2V0OyBGUi1CTEstMDIpIgogICAgICAgICAgICBwbGF0Zm9ybS5iYWNrZW5kQXBpIC0+IGxpdmVraXQgIlNlbmRzIGluLXNlc3Npb24gYmxvY2sgYWxlcnQgdmlhIExpdmVLaXQgRGF0YSBDaGFubmVsIChGUi1CTEstMDUpIgogICAgICAgICAgICBsaXZla2l0IC0+IHBsYXRmb3JtLm1vYmlsZUFwcCAiSGlkZXMgYmxvY2tlZCB1c2VyJ3MgdGV4dCAmIHNob3dzIGFsZXJ0L2xlYXZlIHByb21wdCAoTW9iaWxlKSIKICAgICAgICAgICAgbGl2ZWtpdCAtPiBwbGF0Zm9ybS53ZWJBcHAgIkhpZGVzIGJsb2NrZWQgdXNlcidzIHRleHQgJiBzaG93cyBhbGVydC9sZWF2ZSBwcm9tcHQgKFdlYikiCiAgICAgICAgICAgIGF1dG9MYXlvdXQgbHIKICAgICAgICB9CgogICAgICAgICMgLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tCiAgICAgICAgIyBEeW5hbWljIFZpZXcgMjogUGVlciBSZXBvcnRpbmcgJiBBdXRvLVN1c3BlbnNpb24gKEZSLVJFUC0wMS4uMDQpCiAgICAgICAgIyAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0KICAgICAgICBkeW5hbWljIHBsYXRmb3JtICJSZXBvcnRBbmRTdXNwZW5zaW9uRmxvdyIgIkhvdyBhY3RpdmUtc2Vzc2lvbiByZXBvcnRpbmcgZnJvbSBNb2JpbGUgb3IgV2ViLCBhbm9ueW1vdXMgaW4tYXBwICsgQnJldm8gZW1haWwgd2FybmluZywgNS1yZXBvcnQgYXV0by1zdXNwZW5zaW9uLCBhbmQgYWRtaW4gcmV2aWV3IHdvcmsgKEZSLVJFUC0wMS4uMDQpLiIgewogICAgICAgICAgICBsZWFybmVyIC0+IHBsYXRmb3JtLm1vYmlsZUFwcCAiU3VibWl0cyByZXBvcnQgZHVyaW5nIGFjdGl2ZSBzZXNzaW9uIChNb2JpbGUpIgogICAgICAgICAgICBsZWFybmVyIC0+IHBsYXRmb3JtLndlYkFwcCAiU3VibWl0cyByZXBvcnQgZHVyaW5nIGFjdGl2ZSBzZXNzaW9uIChXZWIpIgogICAgICAgICAgICBwbGF0Zm9ybS5tb2JpbGVBcHAgLT4gcGxhdGZvcm0uYmFja2VuZEFwaSAiUE9TVCAvcmVwb3J0cyAocmVwb3J0ZXIsIHRhcmdldCwgcmVhc29uKSIKICAgICAgICAgICAgcGxhdGZvcm0ud2ViQXBwIC0+IHBsYXRmb3JtLmJhY2tlbmRBcGkgIlBPU1QgL3JlcG9ydHMgKHJlcG9ydGVyLCB0YXJnZXQsIHJlYXNvbikiCiAgICAgICAgICAgIHBsYXRmb3JtLmJhY2tlbmRBcGkgLT4gcGxhdGZvcm0uZGF0YWJhc2UgIlZhbGlkYXRlcyBjby1tZW1iZXJzaGlwIChTRUMtMTEpLCBzYXZlcyByZXBvcnQsIGNoZWNrcyA1LXJlcG9ydCB0aHJlc2hvbGQsICYgd3JpdGVzIGluLWFwcCBub3RpZmljYXRpb24iCiAgICAgICAgICAgIHBsYXRmb3JtLmJhY2tlbmRBcGkgLT4gcGxhdGZvcm0ucmVkaXMgIkVucXVldWVzIGFub255bW91cyB3YXJuaW5nIC8gc3VzcGVuc2lvbiBlbWFpbCBqb2IgaW4gQnVsbE1RIgogICAgICAgICAgICBwbGF0Zm9ybS53b3JrZXIgLT4gcGxhdGZvcm0ucmVkaXMgIkNvbnN1bWVzIGVtYWlsIGpvYiBmcm9tIEJ1bGxNUSIKICAgICAgICAgICAgcGxhdGZvcm0ud29ya2VyIC0+IGJyZXZvICJTZW5kcyBhbm9ueW1vdXMgd2FybmluZyAvIHN1c3BlbnNpb24gZW1haWwgdmlhIEJyZXZvIgogICAgICAgICAgICBicmV2byAtPiBsZWFybmVyICJEZWxpdmVycyBhbm9ueW1vdXMgd2FybmluZyBlbWFpbCB0byByZXBvcnRlZCBsZWFybmVyIChyZXBvcnRlciBoaWRkZW47IE5GUi1QUklWLTAzKSIKICAgICAgICAgICAgYWRtaW4gLT4gcGxhdGZvcm0uYWRtaW5Qb3J0YWwgIlJldmlld3MgcmVwb3J0IGxpc3QgJiBhdXRvLXN1c3BlbnNpb24gcXVldWUiCiAgICAgICAgICAgIHBsYXRmb3JtLmFkbWluUG9ydGFsIC0+IHBsYXRmb3JtLmJhY2tlbmRBcGkgIkNvbmZpcm1zIG9yIHJldmVyc2VzIHN1c3BlbnNpb24gJiB3cml0ZXMgYXVkaXQgbG9nIChGUi1BRE0tMDEvMDIpIgogICAgICAgICAgICBhdXRvTGF5b3V0IGxyCiAgICAgICAgfQoKICAgICAgICAjIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQogICAgICAgICMgRHluYW1pYyBWaWV3IDM6IFNlc3Npb24gSm9pbiwgTGl2ZUtpdCBTdHJlYW1pbmcgJiBCdWxsTVEgRGVhZGxpbmVzCiAgICAgICAgIyAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0KICAgICAgICBkeW5hbWljIHBsYXRmb3JtICJTZXNzaW9uSm9pbkFuZERlYWRsaW5lRmxvdyIgIlRyYW5zYWN0aW9uYWwgc2Vzc2lvbiBqb2luLCBMaXZlS2l0IHRva2VuICYgd2ViaG9vayBjb25maXJtYXRpb24sIEJ1bGxNUSBnaG9zdC1qb2luICYgMnMgZGVhZGxpbmUgZW5mb3JjZW1lbnQsIGFuZCBjcm9uIGNsZWFudXAgKEZSLVNFUy0wNC4uMTUpLiIgewogICAgICAgICAgICBsZWFybmVyIC0+IHBsYXRmb3JtLm1vYmlsZUFwcCAiU2VsZWN0cyBtYXRjaGluZyBhY3RpdmUgc2Vzc2lvbiAoTW9iaWxlKSIKICAgICAgICAgICAgbGVhcm5lciAtPiBwbGF0Zm9ybS53ZWJBcHAgIlNlbGVjdHMgbWF0Y2hpbmcgYWN0aXZlIHNlc3Npb24gKFdlYikiCiAgICAgICAgICAgIHBsYXRmb3JtLm1vYmlsZUFwcCAtPiBwbGF0Zm9ybS5iYWNrZW5kQXBpICJQT1NUIC9zZXNzaW9ucy97aWR9L2pvaW4iCiAgICAgICAgICAgIHBsYXRmb3JtLndlYkFwcCAtPiBwbGF0Zm9ybS5iYWNrZW5kQXBpICJQT1NUIC9zZXNzaW9ucy97aWR9L2pvaW4iCiAgICAgICAgICAgIHBsYXRmb3JtLmJhY2tlbmRBcGkgLT4gcGxhdGZvcm0uZGF0YWJhc2UgIkxvY2tzIHVzZXIgJiBzZXNzaW9uIHRyYW5zYWN0aW9uYWxseSwgY2hlY2tzIGtpY2tlZCBzZXQsIHJlc2VydmVzIHNlYXQgKEZSLVNFUy0wNS8wNi8xNCkiCiAgICAgICAgICAgIHBsYXRmb3JtLmJhY2tlbmRBcGkgLT4gcGxhdGZvcm0ucmVkaXMgIlNjaGVkdWxlcyBCdWxsTVEgZ2hvc3Qtam9pbiB0aW1lb3V0ICg0MHMpICYgc2Vzc2lvbi9tZW1iZXIgZGVhZGxpbmUgam9icyIKICAgICAgICAgICAgcGxhdGZvcm0uYmFja2VuZEFwaSAtPiBsaXZla2l0ICJSZXF1ZXN0cyBMaXZlS2l0IHJvb20gJiBwYXJ0aWNpcGFudCB0b2tlbiIKICAgICAgICAgICAgcGxhdGZvcm0ubW9iaWxlQXBwIC0+IGxpdmVraXQgIkNvbm5lY3RzIFdlYlJUQyAmIERhdGEgQ2hhbm5lbCAoTW9iaWxlKSIKICAgICAgICAgICAgcGxhdGZvcm0ud2ViQXBwIC0+IGxpdmVraXQgIkNvbm5lY3RzIFdlYlJUQyAmIERhdGEgQ2hhbm5lbCAoV2ViKSIKICAgICAgICAgICAgbGl2ZWtpdCAtPiBwbGF0Zm9ybS5iYWNrZW5kQXBpICJTZW5kcyBwYXJ0aWNpcGFudF9qb2luZWQgLyBwYXJ0aWNpcGFudF9sZWZ0IHdlYmhvb2sgKHVwZGF0ZXMgam9pbmVkX2xpdmVraXRfYXQgb3IgZnJlZXMgc2VhdCkiCiAgICAgICAgICAgIHBsYXRmb3JtLndvcmtlciAtPiBwbGF0Zm9ybS5yZWRpcyAiVHJpZ2dlcnMgQnVsbE1RIGRlYWRsaW5lIG9yIGdob3N0LWpvaW4gam9iIgogICAgICAgICAgICBwbGF0Zm9ybS53b3JrZXIgLT4gcGxhdGZvcm0uZGF0YWJhc2UgIlVwZGF0ZXMgc2Vzc2lvbiBGU00sIHdyaXRlcyB1c2VyX3ByYWN0aWNlX2xvZ3MsICYgcHVyZ2VzIGVuZGVkIHJvd3MgdmlhIGNyb24iCiAgICAgICAgICAgIHBsYXRmb3JtLndvcmtlciAtPiBsaXZla2l0ICJFdmljdHMgZXhwaXJlZCBtZW1iZXIgb3IgY2xvc2VzIGVuZGVkL2lkbGUgcm9vbSAoRlItU0VTLTEwLzEzKSIKICAgICAgICAgICAgYXV0b0xheW91dCBscgogICAgICAgIH0KCiAgICAgICAgIyAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0KICAgICAgICAjIER5bmFtaWMgVmlldyA0OiBJRCBWZXJpZmljYXRpb24gdmlhIFBlcnNvbmEgKEZSLVZFUi0wMS4uMDgpCiAgICAgICAgIyAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0KICAgICAgICBkeW5hbWljIHBsYXRmb3JtICJJZFZlcmlmaWNhdGlvblBlcnNvbmFGbG93IiAiRGlyZWN0IGxlYXJuZXIgSUQgc3VibWlzc2lvbiB0byBQZXJzb25hIGZyb20gTW9iaWxlIG9yIFdlYiwgSE1BQy1zaWduZWQgd2ViaG9vayBkZWxpdmVyeSwgY3JvbiBmYWxsYmFjayBwb2xsaW5nLCBhbmQgQnJldm8gZW1haWwgb3V0Y29tZS4iIHsKICAgICAgICAgICAgbGVhcm5lciAtPiBwbGF0Zm9ybS5tb2JpbGVBcHAgIlN0YXJ0cyBpZGVudGl0eSB2ZXJpZmljYXRpb24gKE1vYmlsZSkiCiAgICAgICAgICAgIGxlYXJuZXIgLT4gcGxhdGZvcm0ud2ViQXBwICJTdGFydHMgaWRlbnRpdHkgdmVyaWZpY2F0aW9uIChXZWIpIgogICAgICAgICAgICBwbGF0Zm9ybS5tb2JpbGVBcHAgLT4gcGxhdGZvcm0uYmFja2VuZEFwaSAiUE9TVCAvdmVyaWZpY2F0aW9uL3N0YXJ0IgogICAgICAgICAgICBwbGF0Zm9ybS53ZWJBcHAgLT4gcGxhdGZvcm0uYmFja2VuZEFwaSAiUE9TVCAvdmVyaWZpY2F0aW9uL3N0YXJ0IgogICAgICAgICAgICBwbGF0Zm9ybS5iYWNrZW5kQXBpIC0+IHBlcnNvbmEgIkNyZWF0ZXMgdmVyaWZpY2F0aW9uIGlucXVpcnkgdmlhIHJlcGxhY2VhYmxlIGFkYXB0ZXIiCiAgICAgICAgICAgIGxlYXJuZXIgLT4gcGVyc29uYSAiU3VibWl0cyBnb3Zlcm5tZW50IElEICYgc2VsZmllIGRpcmVjdGx5IChuZXZlciBzdG9yZWQgYnkgcGxhdGZvcm07IEZSLVZFUi0wNykiCiAgICAgICAgICAgIHBlcnNvbmEgLT4gcGxhdGZvcm0uYmFja2VuZEFwaSAiU2VuZHMgSE1BQy1zaWduZWQgd2ViaG9vayAoc3RhdHVzLCBET0IsIGdlbmRlciwgY291bnRyeSwgaWRlbnRpdHlfaGFzaCkiCiAgICAgICAgICAgIHBsYXRmb3JtLmJhY2tlbmRBcGkgLT4gcGxhdGZvcm0uZGF0YWJhc2UgIlZhbGlkYXRlcyA8PTVtIHJlcGxheS9pZGVtcG90ZW5jeSwgZW5mb3JjZXMgdW5pcXVlIGlkZW50aXR5X2hhc2ggKEJSLTA0KSwgJiB1cGRhdGVzIHZlcmlmaWNhdGlvbiIKICAgICAgICAgICAgcGxhdGZvcm0ud29ya2VyIC0+IHBlcnNvbmEgIlBvbGxzIHBlbmRpbmcgaW5xdWlyaWVzIHZpYSBjcm9uIGZhbGxiYWNrIGlmIHdlYmhvb2sgbWlzc2VkIChGUi1WRVItMDgpIgogICAgICAgICAgICBwbGF0Zm9ybS53b3JrZXIgLT4gYnJldm8gIlNlbmRzIHZlcmlmaWNhdGlvbiByZXN1bHQgZW1haWwgdmlhIEJyZXZvIgogICAgICAgICAgICBicmV2byAtPiBsZWFybmVyICJOb3RpZmllcyBsZWFybmVyIG9mIHZlcmlmaWNhdGlvbiBvdXRjb21lIgogICAgICAgICAgICBhdXRvTGF5b3V0IGxyCiAgICAgICAgfQoKICAgICAgICBzdHlsZXMgewogICAgICAgICAgICBlbGVtZW50ICJFbGVtZW50IiB7CiAgICAgICAgICAgICAgICBjb2xvciAjZmZmZmZmCiAgICAgICAgICAgICAgICBmb250U2l6ZSAyMgogICAgICAgICAgICB9CiAgICAgICAgICAgIGVsZW1lbnQgIlBlcnNvbiIgewogICAgICAgICAgICAgICAgc2hhcGUgUGVyc29uCiAgICAgICAgICAgICAgICBiYWNrZ3JvdW5kICMwODQyN2IKICAgICAgICAgICAgfQogICAgICAgICAgICBlbGVtZW50ICJBZG1pbiIgewogICAgICAgICAgICAgICAgc2hhcGUgUGVyc29uCiAgICAgICAgICAgICAgICBiYWNrZ3JvdW5kICM0YTIzNWEKICAgICAgICAgICAgfQogICAgICAgICAgICBlbGVtZW50ICJTb2Z0d2FyZSBTeXN0ZW0iIHsKICAgICAgICAgICAgICAgIGJhY2tncm91bmQgIzExNjhiZAogICAgICAgICAgICB9CiAgICAgICAgICAgIGVsZW1lbnQgIkV4dGVybmFsIiB7CiAgICAgICAgICAgICAgICBiYWNrZ3JvdW5kICM2YjcyODAKICAgICAgICAgICAgICAgIGJvcmRlciBkYXNoZWQKICAgICAgICAgICAgfQogICAgICAgICAgICBlbGVtZW50ICJGdXR1cmUiIHsKICAgICAgICAgICAgICAgIGJhY2tncm91bmQgIzljYTNhZgogICAgICAgICAgICAgICAgYm9yZGVyIGRvdHRlZAogICAgICAgICAgICB9CiAgICAgICAgICAgIGVsZW1lbnQgIkNvbnRhaW5lciIgewogICAgICAgICAgICAgICAgYmFja2dyb3VuZCAjNDM4ZGQ1CiAgICAgICAgICAgIH0KICAgICAgICAgICAgZWxlbWVudCAiQ2xpZW50IiB7CiAgICAgICAgICAgICAgICBzaGFwZSBXZWJCcm93c2VyCiAgICAgICAgICAgICAgICBiYWNrZ3JvdW5kICMyZTdkMzIKICAgICAgICAgICAgfQogICAgICAgICAgICBlbGVtZW50ICJBZG1pblVJIiB7CiAgICAgICAgICAgICAgICBzaGFwZSBXZWJCcm93c2VyCiAgICAgICAgICAgICAgICBiYWNrZ3JvdW5kICM2YTFiOWEKICAgICAgICAgICAgfQogICAgICAgICAgICBlbGVtZW50ICJSZWFsdGltZSIgewogICAgICAgICAgICAgICAgYmFja2dyb3VuZCAjMDA4MzhmCiAgICAgICAgICAgIH0KICAgICAgICAgICAgZWxlbWVudCAiV29ya2VyIiB7CiAgICAgICAgICAgICAgICBiYWNrZ3JvdW5kICNlZjZjMDAKICAgICAgICAgICAgfQogICAgICAgICAgICBlbGVtZW50ICJDYWNoZSIgewogICAgICAgICAgICAgICAgc2hhcGUgQ3lsaW5kZXIKICAgICAgICAgICAgICAgIGJhY2tncm91bmQgI2M2MjgyOAogICAgICAgICAgICB9CiAgICAgICAgICAgIGVsZW1lbnQgIkRhdGFiYXNlIiB7CiAgICAgICAgICAgICAgICBzaGFwZSBDeWxpbmRlcgogICAgICAgICAgICAgICAgYmFja2dyb3VuZCAjMTU2NWMwCiAgICAgICAgICAgIH0KICAgICAgICAgICAgZWxlbWVudCAiU3RvcmFnZSIgewogICAgICAgICAgICAgICAgc2hhcGUgRm9sZGVyCiAgICAgICAgICAgICAgICBiYWNrZ3JvdW5kICNmNTdmMTcKICAgICAgICAgICAgfQogICAgICAgICAgICBlbGVtZW50ICJDb21wb25lbnQiIHsKICAgICAgICAgICAgICAgIGJhY2tncm91bmQgIzg1YmJmMAogICAgICAgICAgICAgICAgY29sb3IgIzAwMDAwMAogICAgICAgICAgICB9CiAgICAgICAgICAgIHJlbGF0aW9uc2hpcCAiUmVsYXRpb25zaGlwIiB7CiAgICAgICAgICAgICAgICB0aGlja25lc3MgMgogICAgICAgICAgICAgICAgZm9udFNpemUgMjAKICAgICAgICAgICAgfQogICAgICAgIH0KICAgIH0KCn0=",
+    "structurizr.inspection.info" : "0",
+    "structurizr.inspection.ignore" : "0",
+    "structurizr.inspection.warning" : "0"
+  },
+  "views" : {
+    "componentViews" : [ {
+      "automaticLayout" : {
+        "edgeSeparation" : 50,
+        "nodeSeparation" : 50,
+        "rankDirection" : "LeftRight",
+        "rankSeparation" : 100,
+        "vertices" : true
+      },
+      "containerId" : "11",
+      "description" : "Level 3: Modular NestJS components inside Backend API.",
+      "elements" : [ {
+        "id" : "3",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "5",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "6",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "12",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "13",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "14",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "15",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "16",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "17",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "18",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "19",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "20",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "21",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "23",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "24",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "25",
+        "x" : 0,
+        "y" : 0
+      } ],
+      "externalContainerBoundariesVisible" : false,
+      "key" : "BackendApiComponents",
+      "name" : "Component View: Language Exchange Platform - Backend API",
+      "order" : 3,
+      "relationships" : [ {
+        "id" : "50"
+      }, {
+        "id" : "52"
+      }, {
+        "id" : "54"
+      }, {
+        "id" : "55"
+      }, {
+        "id" : "58"
+      }, {
+        "id" : "59"
+      }, {
+        "id" : "60"
+      }, {
+        "id" : "61"
+      }, {
+        "id" : "63"
+      }, {
+        "id" : "64"
+      }, {
+        "id" : "65"
+      }, {
+        "id" : "67"
+      }, {
+        "id" : "68"
+      }, {
+        "id" : "69"
+      }, {
+        "id" : "70"
+      }, {
+        "id" : "71"
+      }, {
+        "id" : "72"
+      }, {
+        "id" : "73"
+      }, {
+        "id" : "76"
+      }, {
+        "id" : "77"
+      }, {
+        "id" : "78"
+      }, {
+        "id" : "79"
+      }, {
+        "id" : "80"
+      } ]
+    } ],
+    "configuration" : {
+      "styles" : {
+        "elements" : [ {
+          "background" : "#4a235a",
+          "shape" : "Person",
+          "tag" : "Admin"
+        }, {
+          "background" : "#6a1b9a",
+          "shape" : "WebBrowser",
+          "tag" : "AdminUI"
+        }, {
+          "background" : "#c62828",
+          "shape" : "Cylinder",
+          "tag" : "Cache"
+        }, {
+          "background" : "#2e7d32",
+          "shape" : "WebBrowser",
+          "tag" : "Client"
+        }, {
+          "background" : "#85bbf0",
+          "color" : "#000000",
+          "tag" : "Component"
+        }, {
+          "background" : "#438dd5",
+          "tag" : "Container"
+        }, {
+          "background" : "#1565c0",
+          "shape" : "Cylinder",
+          "tag" : "Database"
+        }, {
+          "color" : "#ffffff",
+          "fontSize" : 22,
+          "tag" : "Element"
+        }, {
+          "background" : "#6b7280",
+          "border" : "Dashed",
+          "tag" : "External"
+        }, {
+          "background" : "#9ca3af",
+          "border" : "Dotted",
+          "tag" : "Future"
+        }, {
+          "background" : "#08427b",
+          "shape" : "Person",
+          "tag" : "Person"
+        }, {
+          "background" : "#00838f",
+          "tag" : "Realtime"
+        }, {
+          "background" : "#1168bd",
+          "tag" : "Software System"
+        }, {
+          "background" : "#f57f17",
+          "shape" : "Folder",
+          "tag" : "Storage"
+        }, {
+          "background" : "#ef6c00",
+          "tag" : "Worker"
+        } ],
+        "relationships" : [ {
+          "fontSize" : 20,
+          "tag" : "Relationship",
+          "thickness" : 2
+        } ]
+      },
+      "terminology" : { }
+    },
+    "containerViews" : [ {
+      "automaticLayout" : {
+        "edgeSeparation" : 50,
+        "nodeSeparation" : 50,
+        "rankDirection" : "TopBottom",
+        "rankSeparation" : 100,
+        "vertices" : true
+      },
+      "description" : "Level 2: Containers inside Language Exchange Platform (Flutter, React, NestJS API & BullMQ Worker, Redis, PostgreSQL, Cloudflare R2) + LiveKit Cloud & Brevo.",
+      "elements" : [ {
+        "id" : "1",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "2",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "3",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "4",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "5",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "6",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "8",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "9",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "10",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "11",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "22",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "23",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "24",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "25",
+        "x" : 0,
+        "y" : 0
+      } ],
+      "externalSoftwareSystemBoundariesVisible" : false,
+      "key" : "Containers",
+      "name" : "Container View: Language Exchange Platform",
+      "order" : 2,
+      "relationships" : [ {
+        "id" : "26"
+      }, {
+        "id" : "28"
+      }, {
+        "id" : "29"
+      }, {
+        "id" : "30"
+      }, {
+        "id" : "32"
+      }, {
+        "id" : "33"
+      }, {
+        "id" : "34"
+      }, {
+        "id" : "35"
+      }, {
+        "id" : "36"
+      }, {
+        "id" : "38"
+      }, {
+        "id" : "51"
+      }, {
+        "id" : "53"
+      }, {
+        "id" : "56"
+      }, {
+        "id" : "62"
+      }, {
+        "id" : "66"
+      }, {
+        "id" : "74"
+      }, {
+        "id" : "81"
+      }, {
+        "id" : "82"
+      }, {
+        "id" : "83"
+      }, {
+        "id" : "84"
+      }, {
+        "id" : "85"
+      } ],
+      "softwareSystemId" : "7"
+    } ],
+    "dynamicViews" : [ {
+      "automaticLayout" : {
+        "edgeSeparation" : 50,
+        "nodeSeparation" : 50,
+        "rankDirection" : "LeftRight",
+        "rankSeparation" : 100,
+        "vertices" : true
+      },
+      "description" : "How peer blocking is mediated through the platform from Mobile or Web without notifying the blocked learner (FR-BLK-01..06).",
+      "elementId" : "7",
+      "elements" : [ {
+        "id" : "1",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "5",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "8",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "9",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "11",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "24",
+        "x" : 0,
+        "y" : 0
+      } ],
+      "externalBoundariesVisible" : false,
+      "key" : "BlockLearnerFlow",
+      "name" : "Dynamic View: Language Exchange Platform",
+      "order" : 4,
+      "relationships" : [ {
+        "description" : "Clicks 'Block user' (Mobile)",
+        "id" : "26",
+        "order" : "1",
+        "response" : false
+      }, {
+        "description" : "Clicks 'Block user' (Web)",
+        "id" : "28",
+        "order" : "2",
+        "response" : false
+      }, {
+        "description" : "POST /blocks/{targetUserId}",
+        "id" : "33",
+        "order" : "3",
+        "response" : false
+      }, {
+        "description" : "POST /blocks/{targetUserId}",
+        "id" : "34",
+        "order" : "4",
+        "response" : false
+      }, {
+        "description" : "Stores two-way block record (never notifies target; FR-BLK-02)",
+        "id" : "51",
+        "order" : "5",
+        "response" : false
+      }, {
+        "description" : "Sends in-session block alert via LiveKit Data Channel (FR-BLK-05)",
+        "id" : "66",
+        "order" : "6",
+        "response" : false
+      }, {
+        "description" : "Hides blocked user's text & shows alert/leave prompt (Mobile)",
+        "id" : "39",
+        "order" : "7",
+        "response" : false
+      }, {
+        "description" : "Hides blocked user's text & shows alert/leave prompt (Web)",
+        "id" : "41",
+        "order" : "8",
+        "response" : false
+      } ]
+    }, {
+      "automaticLayout" : {
+        "edgeSeparation" : 50,
+        "nodeSeparation" : 50,
+        "rankDirection" : "LeftRight",
+        "rankSeparation" : 100,
+        "vertices" : true
+      },
+      "description" : "How active-session reporting from Mobile or Web, anonymous in-app + Brevo email warning, 5-report auto-suspension, and admin review work (FR-REP-01..04).",
+      "elementId" : "7",
+      "elements" : [ {
+        "id" : "1",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "2",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "4",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "8",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "9",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "10",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "11",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "22",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "23",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "24",
+        "x" : 0,
+        "y" : 0
+      } ],
+      "externalBoundariesVisible" : false,
+      "key" : "ReportAndSuspensionFlow",
+      "name" : "Dynamic View: Language Exchange Platform",
+      "order" : 5,
+      "relationships" : [ {
+        "description" : "Submits report during active session (Mobile)",
+        "id" : "26",
+        "order" : "1",
+        "response" : false
+      }, {
+        "description" : "Submits report during active session (Web)",
+        "id" : "28",
+        "order" : "2",
+        "response" : false
+      }, {
+        "description" : "POST /reports (reporter, target, reason)",
+        "id" : "33",
+        "order" : "3",
+        "response" : false
+      }, {
+        "description" : "POST /reports (reporter, target, reason)",
+        "id" : "34",
+        "order" : "4",
+        "response" : false
+      }, {
+        "description" : "Validates co-membership (SEC-11), saves report, checks 5-report threshold, & writes in-app notification",
+        "id" : "51",
+        "order" : "5",
+        "response" : false
+      }, {
+        "description" : "Enqueues anonymous warning / suspension email job in BullMQ",
+        "id" : "53",
+        "order" : "6",
+        "response" : false
+      }, {
+        "description" : "Consumes email job from BullMQ",
+        "id" : "81",
+        "order" : "7",
+        "response" : false
+      }, {
+        "description" : "Sends anonymous warning / suspension email via Brevo",
+        "id" : "85",
+        "order" : "8",
+        "response" : false
+      }, {
+        "description" : "Delivers anonymous warning email to reported learner (reporter hidden; NFR-PRIV-03)",
+        "id" : "32",
+        "order" : "9",
+        "response" : false
+      }, {
+        "description" : "Reviews report list & auto-suspension queue",
+        "id" : "30",
+        "order" : "10",
+        "response" : false
+      }, {
+        "description" : "Confirms or reverses suspension & writes audit log (FR-ADM-01/02)",
+        "id" : "35",
+        "order" : "11",
+        "response" : false
+      } ]
+    }, {
+      "automaticLayout" : {
+        "edgeSeparation" : 50,
+        "nodeSeparation" : 50,
+        "rankDirection" : "LeftRight",
+        "rankSeparation" : 100,
+        "vertices" : true
+      },
+      "description" : "Transactional session join, LiveKit token & webhook confirmation, BullMQ ghost-join & 2s deadline enforcement, and cron cleanup (FR-SES-04..15).",
+      "elementId" : "7",
+      "elements" : [ {
+        "id" : "1",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "5",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "8",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "9",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "11",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "22",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "23",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "24",
+        "x" : 0,
+        "y" : 0
+      } ],
+      "externalBoundariesVisible" : false,
+      "key" : "SessionJoinAndDeadlineFlow",
+      "name" : "Dynamic View: Language Exchange Platform",
+      "order" : 6,
+      "relationships" : [ {
+        "description" : "Selects matching active session (Mobile)",
+        "id" : "26",
+        "order" : "1",
+        "response" : false
+      }, {
+        "description" : "Selects matching active session (Web)",
+        "id" : "28",
+        "order" : "2",
+        "response" : false
+      }, {
+        "description" : "POST /sessions/{id}/join",
+        "id" : "33",
+        "order" : "3",
+        "response" : false
+      }, {
+        "description" : "POST /sessions/{id}/join",
+        "id" : "34",
+        "order" : "4",
+        "response" : false
+      }, {
+        "description" : "Locks user & session transactionally, checks kicked set, reserves seat (FR-SES-05/06/14)",
+        "id" : "51",
+        "order" : "5",
+        "response" : false
+      }, {
+        "description" : "Schedules BullMQ ghost-join timeout (40s) & session/member deadline jobs",
+        "id" : "53",
+        "order" : "6",
+        "response" : false
+      }, {
+        "description" : "Requests LiveKit room & participant token",
+        "id" : "66",
+        "order" : "7",
+        "response" : false
+      }, {
+        "description" : "Connects WebRTC & Data Channel (Mobile)",
+        "id" : "36",
+        "order" : "8",
+        "response" : false
+      }, {
+        "description" : "Connects WebRTC & Data Channel (Web)",
+        "id" : "38",
+        "order" : "9",
+        "response" : false
+      }, {
+        "description" : "Sends participant_joined / participant_left webhook (updates joined_livekit_at or frees seat)",
+        "id" : "46",
+        "order" : "10",
+        "response" : false
+      }, {
+        "description" : "Triggers BullMQ deadline or ghost-join job",
+        "id" : "81",
+        "order" : "11",
+        "response" : false
+      }, {
+        "description" : "Updates session FSM, writes user_practice_logs, & purges ended rows via cron",
+        "id" : "82",
+        "order" : "12",
+        "response" : false
+      }, {
+        "description" : "Evicts expired member or closes ended/idle room (FR-SES-10/13)",
+        "id" : "83",
+        "order" : "13",
+        "response" : false
+      } ]
+    }, {
+      "automaticLayout" : {
+        "edgeSeparation" : 50,
+        "nodeSeparation" : 50,
+        "rankDirection" : "LeftRight",
+        "rankSeparation" : 100,
+        "vertices" : true
+      },
+      "description" : "Direct learner ID submission to Persona from Mobile or Web, HMAC-signed webhook delivery, cron fallback polling, and Brevo email outcome.",
+      "elementId" : "7",
+      "elements" : [ {
+        "id" : "1",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "3",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "4",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "8",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "9",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "11",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "22",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "24",
+        "x" : 0,
+        "y" : 0
+      } ],
+      "externalBoundariesVisible" : false,
+      "key" : "IdVerificationPersonaFlow",
+      "name" : "Dynamic View: Language Exchange Platform",
+      "order" : 7,
+      "relationships" : [ {
+        "description" : "Starts identity verification (Mobile)",
+        "id" : "26",
+        "order" : "1",
+        "response" : false
+      }, {
+        "description" : "Starts identity verification (Web)",
+        "id" : "28",
+        "order" : "2",
+        "response" : false
+      }, {
+        "description" : "POST /verification/start",
+        "id" : "33",
+        "order" : "3",
+        "response" : false
+      }, {
+        "description" : "POST /verification/start",
+        "id" : "34",
+        "order" : "4",
+        "response" : false
+      }, {
+        "description" : "Creates verification inquiry via replaceable adapter",
+        "id" : "56",
+        "order" : "5",
+        "response" : false
+      }, {
+        "description" : "Submits government ID & selfie directly (never stored by platform; FR-VER-07)",
+        "id" : "29",
+        "order" : "6",
+        "response" : false
+      }, {
+        "description" : "Sends HMAC-signed webhook (status, DOB, gender, country, identity_hash)",
+        "id" : "43",
+        "order" : "7",
+        "response" : false
+      }, {
+        "description" : "Validates <=5m replay/idempotency, enforces unique identity_hash (BR-04), & updates verification",
+        "id" : "51",
+        "order" : "8",
+        "response" : false
+      }, {
+        "description" : "Polls pending inquiries via cron fallback if webhook missed (FR-VER-08)",
+        "id" : "84",
+        "order" : "9",
+        "response" : false
+      }, {
+        "description" : "Sends verification result email via Brevo",
+        "id" : "85",
+        "order" : "10",
+        "response" : false
+      }, {
+        "description" : "Notifies learner of verification outcome",
+        "id" : "32",
+        "order" : "11",
+        "response" : false
+      } ]
+    } ],
+    "systemContextViews" : [ {
+      "automaticLayout" : {
+        "edgeSeparation" : 50,
+        "nodeSeparation" : 50,
+        "rankDirection" : "TopBottom",
+        "rankSeparation" : 100,
+        "vertices" : true
+      },
+      "description" : "Level 1: System Context for Language Exchange Platform, actors, and external systems (Persona, Brevo, LiveKit Cloud).",
+      "elements" : [ {
+        "id" : "1",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "2",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "3",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "4",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "5",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "6",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "7",
+        "x" : 0,
+        "y" : 0
+      } ],
+      "enterpriseBoundaryVisible" : true,
+      "key" : "SystemContext",
+      "name" : "System Context View: Language Exchange Platform",
+      "order" : 1,
+      "relationships" : [ {
+        "id" : "27"
+      }, {
+        "id" : "29"
+      }, {
+        "id" : "31"
+      }, {
+        "id" : "32"
+      }, {
+        "id" : "37"
+      }, {
+        "id" : "57"
+      }, {
+        "id" : "75"
+      }, {
+        "id" : "86"
+      } ],
+      "softwareSystemId" : "7"
+    } ]
+  }
+}
